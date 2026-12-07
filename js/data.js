@@ -1,6 +1,7 @@
 /* ---------- settings ---------- */
 const CONFIG = {
-  landingVideo: '',   // e.g. 'assets/landing.mp4' (landing page video)
+  landingVideo: 'assets/entrace_video/AQN5-WEMJPJ-GMfmmubdC9PjyvWuHbd4tr8p5RvFtMNsRCh32H4jSeF7QFUYD8C6fzWfV0xyEpDppcgs__vj4WIvLBgAbR-jxuCEX_gLVw.mp4',   // portrait entrance video ('' = no video)
+  landingPoster: 'assets/entrace_video/poster.jpg',   // first frame; shown until playback starts, or instead of the video if it fails
   submitEndpoint: ''  // URL that accepts the memory form (POST). Empty = form stays visibly disabled
 };
 

@@ -11,8 +11,10 @@ const Pile = (() => {
   const items = PEOPLE.map(p => ({ p, nx: (rnd() * 2 - 1) * 1.3, ny: (rnd() * 2 - 1) * .8, z: rnd() * (TMAX + 700), dl: rnd() * 1.6, w: 0, sh: SHADE[yrs.indexOf(p.year)] || '#fff' })).concat(eggs).sort((a, b) => b.z - a.z);
   const btns = PUBS.map(p => {
     const b = document.createElement('button');
-    b.innerHTML = esc(p.title) + '<small>' + esc(p.sub || '') + '</small>';
-    b.onclick = () => { if (mv <= 6) go('#/pub/' + p.id); };
+    const R = p.h / p.w, sc = Paper.scrap(p.id, R), [x0, y0, x1, y1] = sc.b;   // a torn scrap of the cover page
+    b.innerHTML = `<span class="frag" style="aspect-ratio:${(x1 - x0).toFixed(4)}/${(y1 - y0).toFixed(4)}"><i style='${Paper.css(sc, R, coverSrc(p))}'></i></span>`;   // paper only, no label on the home page
+    b.setAttribute('aria-label', p.title + ', publication');
+    b.onclick = () => { if (mv <= 6) go('#/assemble/' + p.id); };
     pubsEl.appendChild(b); return b;
   });
   const bounce = x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
@@ -48,13 +50,12 @@ const Pile = (() => {
     }
     c.globalAlpha = 1;
     // publications: centered column, moves with scroll
-    const n = btns.length, gap = Math.min(vh * .24, 170), s = t / TMAX;
+    const n = btns.length, gap = Math.min(vh * .34, 260), s = t / TMAX;
     btns.forEach((b, k) => {
       const o = k - s * (n - 1), a = Math.abs(o);
       b.style.transform = `translate(-50%,calc(-50% + ${o * gap}px))`;
       b.style.opacity = Math.max(0, 1 - a * .55);
       b.style.pointerEvents = a < .75 ? 'auto' : 'none';
-      b.lastChild.style.display = a < .5 && b.lastChild.textContent ? 'block' : 'none';
     });
   }
 

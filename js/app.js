@@ -1,4 +1,4 @@
-/* Pages follow the sitemap: landing > home > about | classlist > lookup > folder > memory submission | publications */
+/* Pages follow the sitemap: landing > home > about | classlist > lookup > folder > memory submission | publications (assemble > read) */
 const $ = s => document.querySelector(s);
 let nav = 0;
 const go = h => { nav++; location.hash = h; };
@@ -8,8 +8,10 @@ document.addEventListener('click', e => {
   if (g) go(g.dataset.go); else if (b) back(b.dataset.back);
 });
 
+// entrance: muted inline video, plays once and holds its last frame; the poster stands in if it is blocked or fails
 const lv = $('#lv');
-if (CONFIG.landingVideo) lv.src = CONFIG.landingVideo; else lv.hidden = true;
+if (CONFIG.landingPoster) { lv.poster = CONFIG.landingPoster; $('#landing').style.backgroundImage = `url("${CONFIG.landingPoster}")`; }
+if (CONFIG.landingVideo) { lv.muted = true; lv.src = CONFIG.landingVideo; lv.onerror = () => lv.hidden = true; } else lv.hidden = true;
 $('#enter').onclick = () => go('#/home');
 $('#reset').onclick = () => Pile.reset();
 $('#hide').onclick = e => { const h = document.body.classList.toggle('pubs-hidden'); e.target.textContent = h ? 'show publications' : 'hide publications'; };
@@ -19,7 +21,8 @@ const show = id => {
   cur = id;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
   Pile[id === 'home' ? 'start' : 'stop']();
-  if (CONFIG.landingVideo) id === 'landing' ? lv.play().catch(() => {}) : lv.pause();
+  if (id !== 'assemble') Assembly.stop();
+  if (CONFIG.landingVideo && !lv.hidden) id === 'landing' ? lv.play().catch(() => {}) : lv.pause();
 };
 
 // classlist (name index)
@@ -88,12 +91,25 @@ function submit(p) {
   };
 }
 
-// publication reader
-const sec = s => s.t === 'text' ? `<p class="tx">${esc(s.text)}</p>`
-  : s.t === 'row' ? `<div class="row">${s.images.map(i => `<img loading="lazy" src="${esc(i)}" alt="">`).join('')}</div>`
-  : `<figure><img loading="lazy" src="${esc(s.src)}" alt="${esc(s.alt || '')}">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+// publication reader: the original pages as images, in order, one continuous vertical scroll. Tap a page to see it larger.
+const zoom = $('#zoom'), zimg = zoom.querySelector('img');
+const closeZoom = () => { zoom.hidden = true; zimg.removeAttribute('src'); };
+$('#zclose').onclick = zimg.onclick = closeZoom;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !zoom.hidden) closeZoom(); });
+function zoomIn(i, p) {
+  zimg.src = i.currentSrc || i.src; zimg.style.width = `min(${p.w}px, ${p.w > p.h ? 260 : 200}vw)`; zoom.hidden = false;
+  zoom.scrollTop = 0; requestAnimationFrame(() => zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2);
+}
+let pgObs;
 function pub(p) {
-  $('#pb').innerHTML = `<h1>${esc(p.title)}</h1><p class="meta">${esc(p.sub || '')}</p>` + (p.sections.length ? p.sections.map(sec).join('') : '<p class="quiet">material to come</p>') + (p.id === 'hands' ? egg(2020) : '');
+  const pb = $('#pb'), n = $('#pgn');
+  closeZoom(); pb.className = p.w > p.h ? 'wide' : '';
+  pb.innerHTML = `<h1>${esc(p.title)}</h1><p class="meta">${p.sub ? esc(p.sub) + ' · ' : ''}${p.pages} pages${p.pdf ? ` · <a href="${esc(encodeURI(p.pdf))}" target="_blank" rel="noopener">original pdf</a>` : ''}</p>` +
+    Array.from({ length: p.pages }, (_, k) => `<figure class="pg"><img src="${pageSrc(p, k + 1)}" width="${p.w}" height="${p.h}"${k < 2 ? '' : ' loading="lazy"'} decoding="async" data-n="${k + 1}" alt="${esc(p.title)}, page ${k + 1} of ${p.pages}"></figure>`).join('');
+  $('#pub').scrollTop = 0; n.textContent = '1 / ' + p.pages;
+  if (pgObs) pgObs.disconnect();
+  pgObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) n.textContent = e.target.dataset.n + ' / ' + p.pages; }), { root: $('#pub'), rootMargin: '-50% 0px -50% 0px' });
+  pb.querySelectorAll('img').forEach(i => { pgObs.observe(i); i.onclick = () => zoomIn(i, p); });
 }
 
 function route() {
@@ -107,6 +123,7 @@ function route() {
   else if (v === 'lookup') { show('lookup'); $('#q').value = ''; find(''); $('#q').focus(); }
   else if (v === 'folder' && BY[a]) { folder(BY[a]); show('folder'); }
   else if (v === 'submit') { submit(BY[a]); show('submit'); }
+  else if (v === 'assemble' && P) { show('assemble'); Assembly.open(P); }
   else if (v === 'pub' && P) { if (P.href) location.href = P.href; else { pub(P); show('pub'); } }
   else show('landing');
 }

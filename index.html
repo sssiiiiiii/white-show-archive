@@ -4,9 +4,9 @@
 <title>the white show archive</title>
 <link rel="stylesheet" href="css/style.css"></head><body>
 
-<!-- landing page: video (set CONFIG.landingVideo in js/data.js) -->
-<section id="landing" class="view"><video id="lv" muted loop playsinline autoplay></video>
-<button id="enter">the white show archive<small>enter</small></button></section>
+<!-- landing page: entrance video (CONFIG.landingVideo / landingPoster in js/data.js). Plays once, holds the last frame. -->
+<section id="landing" class="view"><video id="lv" muted playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+<button id="enter">the white show archive<small>enter archive</small></button></section>
 
 <!-- home: pile of name cards + publications -->
 <section id="home" class="view">
@@ -26,13 +26,18 @@
 
 <section id="folder" class="view page"><button class="back" data-back="#/classlist">back</button><div id="fo"></div></section>
 <section id="submit" class="view page"><button class="back" data-back="#/home">back</button><div id="su"></div></section>
-<section id="pub" class="view page"><button class="back" data-back="#/home">back</button><div id="pb"></div></section>
+<!-- publication: assemble the torn cover page (optional), then read the pages -->
+<section id="assemble" class="view"><button class="back" data-back="#/home">back</button><p id="asm-title"></p>
+<div id="asm-stage"><div id="asm-frame"></div></div><button id="asm-open" class="btn">open publication</button></section>
+<section id="pub" class="view page"><button class="back" data-back="#/home">back</button><p id="pgn" aria-hidden="true"></p><div id="pb"></div>
+<div id="zoom" hidden><button class="back" id="zclose">close</button><img alt=""></div></section>
 
 <!-- invitation pages (easter eggs) -->
 <dialog id="inv" aria-labelledby="ititle"><div class="panel-head"><p>found in the archive</p><button id="iclose">Close</button></div><div class="panel-content" id="ib"></div></dialog>
 
 <script src="js/data.js"></script>
 <script src="js/publications.js"></script>
+<script src="js/assembly.js"></script>
 <script src="js/pile.js"></script>
 <script src="js/app.js"></script>
 </body></html>
