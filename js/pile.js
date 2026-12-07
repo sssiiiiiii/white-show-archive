@@ -31,7 +31,7 @@ const Pile = (() => {
       const d = i.z - cz; if (d < 70 || d > 4200) continue;
       const f = RM ? 1 : clamp((now - i.dl) / 1.4, 0, 1); if (f <= 0) continue;
       const sc = F / d, off = -(1 - bounce(f)) * vh * 1.4;
-      const x = vw / 2 + (i.nx * vw / 2 - pan) * sc, y = vh / 2 + (i.ny * vh / 2 + off) * sc, fz = fs * sc, eg = i.p.inv, w = eg ? fz * 7 : i.w * fz + fz * 1.4, h = eg ? fz * 4.4 : fz * 2.3;
+      const x = vw / 2 + (i.nx * vw / 2 - pan) * sc, y = vh / 2 + (i.ny * vh / 2 + off) * sc, fz = fs * sc, eg = i.p.inv, w = eg ? fz * 7 : i.w * fz * .5 + fz * .7, h = eg ? fz * 4.4 : fz * 1.15;
       if (x + w / 2 < 0 || x - w / 2 > vw || y + h / 2 < 0 || y - h / 2 > vh) continue;
       c.globalAlpha = Math.min(1, (d - 70) / 160) * Math.min(1, .25 + f);
       if (eg) {   // invitation: small tilted white rectangle, thin grey border
@@ -40,11 +40,9 @@ const Pile = (() => {
         if (fz > 5) { c.fillStyle = '#111'; c.textAlign = 'left'; c.font = fz * 1.1 + 'px Times New Roman,serif'; c.fillText('invitation', -w / 2 + fz * .6, -h / 2 + fz * 1.3); c.font = fz * .8 + 'px ' + FONT; c.fillText(eg, -w / 2 + fz * .6, -h / 2 + fz * 2.9); }
         c.restore(); c.textAlign = 'center'; hits.push([x - w / 2, y - h / 2, w, h, i.p]); continue;
       }
-      c.fillStyle = i.sh; c.fillRect(x - w / 2, y - h / 2, w, h);
-      c.strokeStyle = '#111'; c.lineWidth = 1; c.strokeRect(x - w / 2, y - h / 2, w, h);
-      if (fz > 5) {
-        c.fillStyle = '#111'; c.font = fz + 'px ' + FONT; c.fillText(i.p.name, x, y - fz * .25);
-        if (fz > 9) { c.globalAlpha *= .5; c.font = fz * .4 + 'px ' + FONT; c.fillText(i.p.year, x, y + fz * .7); }
+      if (fz > 10) {
+        c.fillStyle = '#111'; c.font = fz * .5 + 'px ' + FONT; c.fillText(i.p.name, x, y - fz * .12);
+        if (fz > 18) { c.globalAlpha *= .5; c.font = fz * .2 + 'px ' + FONT; c.fillText(i.p.year, x, y + fz * .35); }
       }
       hits.push([x - w / 2, y - h / 2, w, h, i.p]);
     }
