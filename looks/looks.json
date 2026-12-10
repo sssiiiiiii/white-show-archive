@@ -1,0 +1,852 @@
+{
+ "w": 720,
+ "h": 1296,
+ "looks": [
+  {
+   "name": "Isabella Smith",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bd5IQfWFljX/",
+   "handle": "isabellasmith77",
+   "code": "Bd5IQfWFljX",
+   "date": "2018-01-13",
+   "account": "eyes.white.open",
+   "n": 1,
+   "of": 122
+  },
+  {
+   "name": "Karina Bondavera",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw9xMIlkq_/",
+   "handle": "areyoukarina",
+   "code": "Bcw9xMIlkq_",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 12,
+   "of": 122
+  },
+  {
+   "name": "Oscar Ouyang",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw9fsKlG4w/",
+   "handle": "oscar.oy",
+   "code": "Bcw9fsKlG4w",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 13,
+   "of": 122
+  },
+  {
+   "name": "Mathilde Schaub",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw8SyWFm6e/",
+   "handle": "schaubiz",
+   "code": "Bcw8SyWFm6e",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 15,
+   "of": 122
+  },
+  {
+   "name": "Freyja Newsome",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw7ERAlZTT/",
+   "handle": "mvudslyde",
+   "code": "Bcw7ERAlZTT",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 22,
+   "of": 122
+  },
+  {
+   "name": "Jeesoo Song",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw6717luWT/",
+   "handle": "jeesoo.song",
+   "code": "Bcw6717luWT",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 23,
+   "of": 122
+  },
+  {
+   "name": "Eun Joo Cho",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw6TEOliCY/",
+   "handle": "405dong_1401ho",
+   "code": "Bcw6TEOliCY",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 27,
+   "of": 122
+  },
+  {
+   "name": "Mark Letenyei",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcw5yXxlPpP/",
+   "handle": "markletenyei",
+   "code": "Bcw5yXxlPpP",
+   "date": "2017-12-16",
+   "account": "eyes.white.open",
+   "n": 30,
+   "of": 122
+  },
+  {
+   "name": "Tiana Mai Tanaka",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqYDQ5FYid/",
+   "handle": "tiamaitanaka",
+   "code": "BcqYDQ5FYid",
+   "date": "2017-12-15",
+   "account": "eyes.white.open",
+   "n": 36,
+   "of": 122
+  },
+  {
+   "name": "Heyue Fu",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqXwjkFuNR/",
+   "handle": "nikkkkkole_fu",
+   "code": "BcqXwjkFuNR",
+   "date": "2017-12-15",
+   "account": "eyes.white.open",
+   "n": 37,
+   "of": 122
+  },
+  {
+   "name": "Terrence Zhou",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqXhrVlg9-/",
+   "handle": "tz_terrencezhou",
+   "code": "BcqXhrVlg9-",
+   "date": "2017-12-14",
+   "account": "eyes.white.open",
+   "n": 38,
+   "of": 122
+  },
+  {
+   "name": "Tin Rey Wang",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqXaDvFidA/",
+   "handle": "tinnnnnnnnnrr",
+   "code": "BcqXaDvFidA",
+   "date": "2017-12-14",
+   "account": "eyes.white.open",
+   "n": 39,
+   "of": 122
+  },
+  {
+   "name": "Sofia Turekova",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqWgTclqoa/",
+   "handle": "sof.t_",
+   "code": "BcqWgTclqoa",
+   "date": "2017-12-15",
+   "account": "eyes.white.open",
+   "n": 40,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Victoria Valette",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqV4julkB4/",
+   "handle": "victoriavalette",
+   "code": "BcqV4julkB4",
+   "date": "2017-12-14",
+   "account": "eyes.white.open",
+   "n": 44,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Keelan Birch",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcqRyQhFxbY/",
+   "handle": "keelanbirch",
+   "code": "BcqRyQhFxbY",
+   "date": "2017-12-17",
+   "account": "eyes.white.open",
+   "n": 48,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Tingwei Ren",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BckPvVhFDrb/",
+   "handle": "rrrrtwwww",
+   "code": "BckPvVhFDrb",
+   "date": "2017-12-11",
+   "account": "eyes.white.open",
+   "n": 56,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Qiuyang Cao",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BckPPjhFR0y/",
+   "handle": "joeyy.cc",
+   "code": "BckPPjhFR0y",
+   "date": "2017-12-11",
+   "account": "eyes.white.open",
+   "n": 59,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Xavier Chen",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BckMVWUFKbn/",
+   "handle": "imnot_______sassy",
+   "code": "BckMVWUFKbn",
+   "date": "2017-12-11",
+   "account": "eyes.white.open",
+   "n": 67,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Kieu Ly Le",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BckIjfllVqn/",
+   "skip": true,
+   "handle": "kieuly.le",
+   "code": "BckIjfllVqn",
+   "date": "2017-12-11",
+   "account": "eyes.white.open",
+   "n": 80,
+   "of": 122
+  },
+  {
+   "name": "Maria Lee",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BckIZuElKx0/",
+   "handle": "moriahleee",
+   "code": "BckIZuElKx0",
+   "date": "2017-12-11",
+   "account": "eyes.white.open",
+   "n": 81,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Amon Kale",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcf-q2dl9SO/",
+   "handle": "amonkale",
+   "code": "Bcf-q2dl9SO",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 89,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Aaron Jones",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcf60WLl7i5/",
+   "handle": "_aaronjm_",
+   "code": "Bcf60WLl7i5",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 91,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Megan Park",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcf2R6lFWPH/",
+   "handle": "kwulemeg",
+   "code": "Bcf2R6lFWPH",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 100,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Angelica Ellis",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcf12SAlF0N/",
+   "handle": "angelica_ellis",
+   "code": "Bcf12SAlF0N",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 101,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Bensaihanzhang Zhang",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcf08m8FHOF/",
+   "handle": "ckkzhang",
+   "code": "Bcf08m8FHOF",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 104,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Claudia Gusella",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/Bcfy2FqlF8N/",
+   "handle": "claudiagusella",
+   "code": "Bcfy2FqlF8N",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 106,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Rahel Baek",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcfQ-RCFnRL/",
+   "handle": "rahelu.b",
+   "code": "BcfQ-RCFnRL",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 109,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Jamie Howes",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcfQIuSFlU6/",
+   "handle": "eimaj.h",
+   "code": "BcfQIuSFlU6",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 111,
+   "of": 122,
+   "skip": true
+  },
+  {
+   "name": "Hongjin(Jerry) Wu",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcfOKB4FaiC/",
+   "skip": true,
+   "handle": "jerryhjin",
+   "code": "BcfOKB4FaiC",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 117,
+   "of": 122
+  },
+  {
+   "name": "Ha Eun Chang",
+   "year": 2017,
+   "post": "https://www.instagram.com/p/BcfMnm5FvC3/",
+   "skip": true,
+   "handle": "haeunjjjjjang",
+   "code": "BcfMnm5FvC3",
+   "date": "2017-12-09",
+   "account": "eyes.white.open",
+   "n": 119,
+   "of": 122
+  },
+  {
+   "name": "Alessia Frescaroli",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTazTHIDJNy/",
+   "handle": "alessia.frescaroli",
+   "code": "DTazTHIDJNy",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 1,
+   "of": 31
+  },
+  {
+   "name": "Yun Chan Chung",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DSXshJWjMhA/",
+   "handle": "yunchanchung",
+   "code": "DSXshJWjMhA",
+   "date": "2025-12-17",
+   "account": "the__house____",
+   "n": 2,
+   "of": 31
+  },
+  {
+   "name": "Arella Plater",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTavPePjO4A/",
+   "handle": "arellaplater",
+   "code": "DTavPePjO4A",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 3,
+   "of": 31
+  },
+  {
+   "name": "Miles Jaffe",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTau5nijGbQ/",
+   "handle": "miles.jaffe",
+   "code": "DTau5nijGbQ",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 4,
+   "of": 31
+  },
+  {
+   "name": "Denholm Bruce",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTaum5hDCfC/",
+   "handle": "denholmbruce",
+   "code": "DTaum5hDCfC",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 5,
+   "of": 31
+  },
+  {
+   "name": "Este Bourquard",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTata50DEfU/",
+   "handle": "estevanbourquard",
+   "code": "DTata50DEfU",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 6,
+   "of": 31
+  },
+  {
+   "name": "Milo Marriot",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTatOKQjLKj/",
+   "handle": "milo.marrie",
+   "code": "DTatOKQjLKj",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 7,
+   "of": 31
+  },
+  {
+   "name": "Ted Jessop",
+   "year": 2025,
+   "post": "https://www.instagram.com/p/DTardcUjCW-/",
+   "handle": "tedjessop",
+   "code": "DTardcUjCW-",
+   "date": "2026-01-12",
+   "account": "the__house____",
+   "n": 8,
+   "of": 31
+  },
+  {
+   "name": "Emily Omesi",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5lrNwUg1he/",
+   "handle": null,
+   "code": "B5lrNwUg1he",
+   "date": "2019-12-02",
+   "account": "opus.19",
+   "n": 55,
+   "of": 71
+  },
+  {
+   "name": "Mariia Ershova",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5X7s8JAMa1/",
+   "handle": "mm.erosh",
+   "code": "B5X7s8JAMa1",
+   "date": "2019-11-27",
+   "account": "opus.19",
+   "n": 68,
+   "of": 71
+  },
+  {
+   "name": "Christopher De La Cruz",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5r4-9wAwFP/",
+   "handle": null,
+   "code": "B5r4-9wAwFP",
+   "date": "2019-12-05",
+   "account": "opus.19",
+   "n": 5,
+   "of": 71
+  },
+  {
+   "name": "Han Hum Chang",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5rv_PbARsf/",
+   "handle": null,
+   "code": "B5rv_PbARsf",
+   "date": "2019-12-05",
+   "account": "opus.19",
+   "n": 14,
+   "of": 71
+  },
+  {
+   "name": "Seunghee Nam",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5qXwaGAz4Q/",
+   "handle": null,
+   "code": "B5qXwaGAz4Q",
+   "date": "2019-12-04",
+   "account": "opus.19",
+   "n": 23,
+   "of": 71
+  },
+  {
+   "name": "Jiayi Bi",
+   "year": 2019,
+   "post": "https://www.instagram.com/p/B5peIi1Acop/",
+   "handle": null,
+   "code": "B5peIi1Acop",
+   "date": "2019-12-04",
+   "account": "opus.19",
+   "n": 40,
+   "of": 71
+  },
+  {
+   "name": "Antonio Femia",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLKzHgPAxYD/",
+   "handle": "youareworriedaboutme",
+   "code": "CLKzHgPAxYD",
+   "date": "2021-02-11",
+   "account": "thewhiteshow2021",
+   "n": 26,
+   "of": 53
+  },
+  {
+   "name": "Alifia Hamid",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLIFH73gYGC/",
+   "handle": "alifia_._",
+   "code": "CLIFH73gYGC",
+   "date": "2021-02-10",
+   "account": "thewhiteshow2021",
+   "n": 35,
+   "of": 53
+  },
+  {
+   "name": "Ruby Hamilton",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLSE2plgEyn/",
+   "handle": null,
+   "code": "CLSE2plgEyn",
+   "date": "2021-02-17",
+   "account": "thewhiteshow2021",
+   "n": 15,
+   "of": 53
+  },
+  {
+   "name": "Dongyi Zhao",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLKPZ47AGaU/",
+   "handle": "dongyidongyi816",
+   "code": "CLKPZ47AGaU",
+   "date": "2021-02-11",
+   "account": "thewhiteshow2021",
+   "n": 29,
+   "of": 53
+  },
+  {
+   "name": "Ethan Leyland",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLHSNwzADx9/",
+   "handle": "ethanleyland",
+   "code": "CLHSNwzADx9",
+   "date": "2021-02-10",
+   "account": "thewhiteshow2021",
+   "n": 41,
+   "of": 53
+  },
+  {
+   "name": "Connie Pedder",
+   "year": 2020,
+   "post": "https://www.instagram.com/p/CLEuF4agzpN/",
+   "handle": "c0nart_",
+   "code": "CLEuF4agzpN",
+   "date": "2021-02-09",
+   "account": "thewhiteshow2021",
+   "n": 47,
+   "of": 53
+  },
+  {
+   "name": "Fawn Kongsiri",
+   "year": 2021,
+   "post": "https://www.instagram.com/p/CXPOQL_tI1o/",
+   "handle": null,
+   "code": "CXPOQL_tI1o",
+   "date": "2021-12-08",
+   "account": "thelightshow21",
+   "n": 7,
+   "of": 18
+  },
+  {
+   "name": "Milana Pomarico",
+   "year": 2021,
+   "post": "https://www.instagram.com/p/CXOeVDNNrao/",
+   "handle": null,
+   "code": "CXOeVDNNrao",
+   "date": "2021-12-08",
+   "account": "thelightshow21",
+   "n": 9,
+   "of": 18
+  },
+  {
+   "name": "Zhujing（Deni） Dai",
+   "year": 2022,
+   "post": "https://www.instagram.com/p/CljzOcOtPnp/",
+   "handle": "zjingdai_deni",
+   "code": "CljzOcOtPnp",
+   "date": "2022-11-29",
+   "account": "theplayground_22",
+   "n": 12,
+   "of": 15
+  },
+  {
+   "name": "Henri P",
+   "year": 2022,
+   "post": "https://www.instagram.com/p/ClrWBGcNBVE/",
+   "handle": "henrpi",
+   "code": "ClrWBGcNBVE",
+   "date": "2022-12-02",
+   "account": "theplayground_22",
+   "n": 11,
+   "of": 15
+  },
+  {
+   "name": "Pablo Soria Alomoto",
+   "year": 2023,
+   "post": "https://www.instagram.com/p/C0vxj6wtN_6/",
+   "handle": null,
+   "code": "C0vxj6wtN_6",
+   "date": "2023-12-12",
+   "account": "ready___set",
+   "n": 1,
+   "of": 35
+  },
+  {
+   "name": "Finn Barker-Flower",
+   "year": 2023,
+   "post": "https://www.instagram.com/p/C0tPKMaIhnn/",
+   "handle": "finn.bf",
+   "code": "C0tPKMaIhnn",
+   "date": "2023-12-11",
+   "account": "ready___set",
+   "n": 7,
+   "of": 35
+  },
+  {
+   "name": "Zoey Jingyi Yu",
+   "year": 2023,
+   "post": "https://www.instagram.com/p/C0oqZkPNK_j/",
+   "handle": "zoeyy1yu",
+   "code": "C0oqZkPNK_j",
+   "date": "2023-12-09",
+   "account": "ready___set",
+   "n": 13,
+   "of": 35
+  },
+  {
+   "name": "Yasu / Whekang",
+   "year": 2023,
+   "post": "https://www.instagram.com/p/C0omdBeNFaT/",
+   "handle": "yasu_whekang",
+   "code": "C0omdBeNFaT",
+   "date": "2023-12-09",
+   "account": "ready___set",
+   "n": 18,
+   "of": 35
+  },
+  {
+   "name": "Zixuan Feng",
+   "year": 2024,
+   "post": "https://www.instagram.com/p/DEnCyYniAGQ/",
+   "handle": "zx__feng",
+   "code": "DEnCyYniAGQ",
+   "date": "2025-01-09",
+   "account": "runwild.rec",
+   "n": 1,
+   "of": 22
+  },
+  {
+   "name": "Dilys Awan",
+   "year": 2024,
+   "post": "https://www.instagram.com/p/DEhkPz_CeWS/",
+   "handle": "dilysawan",
+   "code": "DEhkPz_CeWS",
+   "date": "2025-01-07",
+   "account": "runwild.rec",
+   "n": 5,
+   "of": 22
+  },
+  {
+   "name": "Molly Hudson",
+   "year": 2024,
+   "post": "https://www.instagram.com/p/DEXWukJiJTh/",
+   "handle": "mollyjhudson",
+   "code": "DEXWukJiJTh",
+   "date": "2025-01-03",
+   "account": "runwild.rec",
+   "n": 10,
+   "of": 22
+  },
+  {
+   "name": "Lucy Kim",
+   "year": 2024,
+   "post": "https://www.instagram.com/p/DEXVxGSihVv/",
+   "handle": "danbinkimm",
+   "code": "DEXVxGSihVv",
+   "date": "2025-01-03",
+   "account": "runwild.rec",
+   "n": 12,
+   "of": 22
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 2,
+   "name": "Photographed by Fawn Kongsiri",
+   "year": 2021,
+   "credit": "Photographed by Fawn Kongsiri, 2021",
+   "people": [
+    "Fawn Kongsiri"
+   ]
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 3,
+   "name": "Photographed by Fawn Kongsiri",
+   "year": 2021,
+   "credit": "Photographed by Fawn Kongsiri, 2021",
+   "people": [
+    "Fawn Kongsiri"
+   ]
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 4,
+   "name": "Photographed by Fawn Kongsiri",
+   "year": 2021,
+   "credit": "Photographed by Fawn Kongsiri, 2021",
+   "people": [
+    "Fawn Kongsiri"
+   ],
+   "quote": "mutual disorganisation across all disciplines was very much ongoing behind the scenes. Fights, disagreements, nasty words, all of which were very insignificant looking back but in the moment it certainly felt like the end of the world.",
+   "by": "Fawn Kongsiri"
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 5,
+   "name": "Designed by Mariia Ershova, Photographed by Mariia Ershova",
+   "year": 2019,
+   "credit": "Designed by Mariia Ershova, Photographed by Mariia Ershova, 2019",
+   "people": [
+    "Mariia Ershova"
+   ],
+   "quote": "The backstage area for the show was set up in our Womenswear studios. I remember dressing the models in the very corner of the room, which eventually turned into a little photoshoot space",
+   "by": "Mariia Ershova"
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 7,
+   "name": "Photographed and designed by Mariia Ershova",
+   "year": 2022,
+   "credit": "Photographed and designed by Mariia Ershova, 2022",
+   "people": [
+    "Mariia Ershova"
+   ]
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 8,
+   "name": "Designed by Benita Guo, Photographed by Benita Guo",
+   "year": 2022,
+   "credit": "Designed by Benita Guo, Photographed by Benita Guo, 2022",
+   "people": [
+    "Benita Guo"
+   ]
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 9,
+   "name": "Designed and Photographed by Margareta",
+   "year": 2019,
+   "credit": "Designed and Photographed by Margareta, 2019",
+   "people": [
+    "Margareta"
+   ],
+   "quote": "We were all exhausted haha! It was our first big project, so everyone was working really hard. We often stayed up late and pulled all-nighters.",
+   "by": "Hong Ji Yan"
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 9,
+   "name": "Designed by Juliette Manju, Photographed by Juliette Manju",
+   "year": 2021,
+   "credit": "Designed by Juliette Manju, Photographed by Juliette Manju, 2021",
+   "people": [
+    "Juliette Manju"
+   ]
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 10,
+   "name": "Photographed by Fawn Kongsiri",
+   "year": 2021,
+   "credit": "Photographed by Fawn Kongsiri, 2021",
+   "people": [
+    "Fawn Kongsiri"
+   ],
+   "quote": "It was the first time I’d ever felt a room actually buzz with so much energy and adrenaline. People love to use the verb buzz but it was as if those concrete walls were genuinely vibrating off of everyone’s excitement.",
+   "by": "Fawn Kongsiri"
+  },
+  {
+   "kind": "print",
+   "pub": "collective-memory",
+   "page": 10,
+   "name": "Photographed by Fawn Kongsiri",
+   "year": 2021,
+   "credit": "Photographed by Fawn Kongsiri, 2021",
+   "people": [
+    "Fawn Kongsiri"
+   ]
+  },
+  {
+   "kind": "sketch",
+   "pub": "sketch-archive",
+   "page": 1,
+   "name": "Sketch archive",
+   "year": 2026
+  },
+  {
+   "kind": "sketch",
+   "pub": "sketch-archive",
+   "page": 3,
+   "name": "Sketch archive",
+   "year": 2026
+  },
+  {
+   "kind": "sketch",
+   "pub": "sketch-archive",
+   "page": 4,
+   "name": "Sketch archive",
+   "year": 2026
+  },
+  {
+   "kind": "sketch",
+   "pub": "sketch-archive",
+   "page": 5,
+   "name": "Sketch archive",
+   "year": 2026
+  }
+ ]
+}

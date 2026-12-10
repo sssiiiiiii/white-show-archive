@@ -1,44 +1,674 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>the white show archive</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>White Show Archive</title>
+<meta name="claude:search" content="Photographs of white fashion looks from the archive, one at a time on white, high contrast with fine grain, their outlines speckling out. Each photo sits in depth and sways slightly as you move. Pressing lifts specks of the photo off the surface toward you, drifting outward around your finger, and letting go settles them back. Thin tracking boxes of varied sizes carry real data about the look, with two hairlines crossing at the pointer. Holding flashes through the archive faster and faster; the designer and year stay in the corner.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css"></head><body>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #c { touch-action: none; }
+  #hud { pointer-events: none; }
+  #label, #title, #submit {
+    position: fixed; left: calc(20px + env(safe-area-inset-left)); bottom: calc(22px + env(safe-area-inset-bottom));
+    font: 13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(0,0,0,.82);
+    background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer;
+  }
+  #title, #submit { bottom: auto; top: calc(18px + env(safe-area-inset-top)); }
+  #submit { left: auto; right: calc(20px + env(safe-area-inset-right)); color: rgba(0,0,0,.5); }
+  #label span { display: block; }
+  #label .year { color: rgba(0,0,0,.4); }
+  #black { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; }
+  /* the press-and-hold hint; inverts against whatever is behind it */
+  #dot { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px;
+    color: #fff; mix-blend-mode: difference; pointer-events: none; white-space: nowrap; font: 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; transition: opacity .35s; }
+  #dot i { position: relative; display: block; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; }
+  #dot i::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid currentColor; animation: ping 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+  #dot.off { opacity: 0; }
+  /* pages open as a frosted panel over the blurred stack; the reader is a lightbox of floating pages */
+  #sheet { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+    background: rgba(222,227,234,.5); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+    opacity: 0; transition: opacity .3s ease; }
+  #sheet.in { opacity: 1; }
+  #sheet[hidden] { display: none; }
+  #sheet .col { position: relative; width: 100%; max-width: 400px; max-height: min(660px, calc(100dvh - 110px)); box-sizing: border-box;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 22px 20px 18px; border-radius: 22px; background: rgba(255,255,255,.86);
+    font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(0,0,0,.84); -webkit-user-select: text; user-select: text;
+    transform: translateY(18px) scale(.98); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+  #sheet.in .col { transform: none; }
+  #sheet .col::-webkit-scrollbar, #sheet::-webkit-scrollbar, #sheet .grid::-webkit-scrollbar { display: none; }
+  #sheet h1 { font-size: 20px; font-weight: 400; line-height: 1.15; margin: 0 0 3px; }
+  #sheet h2 { font-size: 12px; font-weight: 400; color: rgba(0,0,0,.4); margin: 18px 0 4px; }
+  #sheet .tx { font-size: 16px; line-height: 1.38; margin: 0 0 16px; }
+  #sheet .meta, #sheet .quiet { color: rgba(0,0,0,.45); margin: 0 0 12px; }
+  #sheet button, #sheet a { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  #sheet nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-top: 14px; }
+  #sheet nav > * { padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.05); }
+  #sheet nav > .go { background: rgba(0,0,0,.86); color: #fff; }
+  #sheet .bar { position: sticky; top: -22px; z-index: 1; margin: -22px -20px 4px; padding: 16px 16px 8px; background: rgba(255,255,255,.97); }
+  #sheet ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
+  #sheet li button { display: block; padding: 3px 0; color: rgba(0,0,0,.36); }
+  #sheet li button.on { color: rgba(0,0,0,.88); }
+  #sheet .field { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: inherit; background: rgba(0,0,0,.05); border: 0; border-radius: 12px;
+    padding: 10px 12px; margin: 0 0 8px; outline: none; -webkit-appearance: none; appearance: none; resize: none; }
+  #sheet .bar .field { margin: 0; }
+  #sheet .field::placeholder { color: rgba(0,0,0,.36); }
+  #sheet .grid { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 14px -20px 4px; padding: 0 20px; }
+  #sheet .th { flex: none; }
+  #sheet .crop { display: block; overflow: hidden; }
+  #sheet .crop img { display: block; max-width: none; filter: url(#cold); }
+  #sheet .grid { gap: 10px; align-items: flex-end; }
+  #sheet .prints .crop { border-radius: 4px; }
+  #sheet .note { display: block; width: 100%; margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.04); box-sizing: border-box; }
+  #sheet .note span { display: block; }
+  #sheet .note .k { color: rgba(0,0,0,.45); margin-bottom: 5px; }
+  #sheet .note .q { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
+  /* memory form: plain type on the card, the writing area open, details in a quiet strip below */
+  #sheet .mem h1 { font-size: 13px; line-height: 1.35; margin: 0; }
+  #sheet .mem .meta { margin: 2px 0 0; cursor: pointer; }
+  #sheet .mem input[hidden] { display: none; }
+  #sheet .mem input:not([hidden]), #sheet .mem textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: rgba(0,0,0,.86);
+    background: none; border: 0; border-radius: 0; padding: 0; margin: 0; outline: none; -webkit-appearance: none; appearance: none; resize: none; }
+  #sheet .mem ::placeholder { color: rgba(0,0,0,.3); }
+  #sheet .mem #who { margin-top: 18px; padding: 4px 0; }
+  #sheet .mem .write { font-size: 22px; line-height: 1.3; min-height: 210px; margin-top: 18px; overflow: hidden; }
+  #sheet .mfoot { margin: 22px -20px -18px; padding: 16px 20px 18px; background: rgba(0,0,0,.035); }
+  #sheet .mfoot input:not([type]), #sheet .mfoot input[type=email] { padding: 7px 0; }
+  #sheet .file { display: inline-block; margin: 0 0 8px; padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.06); cursor: pointer; color: rgba(0,0,0,.7); }
+  #sheet .chk { display: flex; gap: 9px; align-items: flex-start; margin: 10px 0 0; cursor: pointer; font-size: 12px; line-height: 1.35; color: rgba(0,0,0,.5); }
+  #sheet .chk i { flex: none; width: 13px; height: 13px; border-radius: 3px; background: rgba(0,0,0,.14); margin-top: 1px; }
+  #sheet .chk input:checked + i { background: rgba(0,0,0,.85); }
+  #sheet .send { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  #sheet .send .quiet { margin: 0; font-size: 12px; }
+  #sheet .btn { flex: none; padding: 9px 16px; border-radius: 999px; background: rgba(0,0,0,.86); color: #fff; }
+  #sheet .btn:disabled { background: rgba(0,0,0,.09); color: rgba(0,0,0,.35); cursor: default; }
+  #sheet #sug { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #sheet #sug:empty { display: none; }
+  #sheet #sug button { padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.06); }
+  #sheet.reader { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0; }
+  #sheet.reader .col { max-width: 640px; max-height: none; overflow: visible; margin: 0 auto; border-radius: 0; background: none;
+    padding: calc(64px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom)); }
+  #sheet .pages { display: flex; flex-direction: column; gap: 14px; }
+  #sheet .pages img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  /* the sketch scans came out of the scanner upside down */
+  #sheet .pages.flip img { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="hud"></canvas>
+<button id="title">THE WHITE SHOW ARCHIVE</button>
+<button id="submit">SUBMIT A MEMORY</button>
+<button id="label"><span class="name"></span><span class="year"></span></button>
+<img id="black" src="pub/sketch-archive/02.jpg" alt="">
+<div id="dot" class="off"><i></i><span>PRESS AND HOLD</span></div>
+<div id="sheet" hidden><div class="col"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cold" color-interpolation-filters="sRGB">
+  <feComponentTransfer><feFuncR type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/><feFuncG type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/><feFuncB type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/></feComponentTransfer>
+  <feColorMatrix type="saturate" values=".45"/>
+  <feComponentTransfer><feFuncR type="gamma" exponent="1.38"/><feFuncG type="gamma" exponent="1.08"/><feFuncB type="gamma" exponent=".8"/></feComponentTransfer>
+</filter></svg>
+<script type="module">
+import { sheets, key } from './sheets.js';
+const canvas = document.getElementById('c'), hud = document.getElementById('hud'), label = document.getElementById('label');
+const ctx = hud.getContext('2d');
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
 
-<!-- landing page: entrance video (CONFIG.landingVideo / landingPoster in js/data.js). Plays once, holds the last frame. -->
-<section id="landing" class="view"><video id="lv" muted playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-<button id="enter">the white show archive<small>enter archive</small></button></section>
+const COMMON = `
+const float AR = 720.0 / 1296.0;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float inBox(vec2 t){ vec2 e = step(0.0, t) * step(t, vec2(1.0)); return e.x * e.y; }
+// hard contrast: everything above the light greys blows to white, shadows and folds sink toward black
+uniform float uGrade;
+vec3 grade(vec3 c){
+  vec3 g = clamp((c - 0.25) / 0.62, 0.0, 1.0);
+  c = mix(c, g * g * (3.0 - 2.0 * g), uGrade);
+  // half the colour, then a cold tone curve per channel: white stays white, mids go cool, shadows blue-black
+  float l = dot(c, vec3(0.299, 0.587, 0.114));
+  c = clamp(mix(vec3(l), c, 1.0 - 0.55 * uGrade), 0.0, 1.0);
+  return mix(c, pow(c, vec3(1.38, 1.08, 0.8)), uGrade);
+}
+`;
+const FS = `#version 300 es
+precision highp float;
+precision highp sampler2DArray;
+uniform sampler2DArray uTex, uLo, uH;
+uniform float uFigH, uZoom, uG, uFrame, uSig, uPx, uTime;
+uniform vec2 uRes, uFigC, uZoomAt, uFinger, uV, uGrid;
+// the last few looks: layer, depth offset, opacity, wobble, own outline box, box it is drawn into
+uniform int uK;
+uniform float uSL[6], uSO[6], uSK[6], uSD[6];
+uniform vec4 uSX[6];
+uniform vec4 uSB[6], uSS[6];
+out vec4 o;
+${COMMON}
+vec2 figUV(vec2 p){ return vec2((p.x - uFigC.x) / (uFigH * AR) + 0.5, 0.5 - (p.y - uFigC.y) / uFigH); }
+float height(vec2 t, float L){ return textureLod(uH, vec3(t, L), 0.7).r * inBox(t); }
+// one look as it lands on this pixel: pushed out by its depth, outline speckled, holes where specks lifted
+vec4 shade(float L, vec2 t0, float inf, bool full, float s, float d, out float hs){
+  float keep = 1.0;
+  if (s > 0.01){
+    // the look in horizontal dashes: each dash carries the colour where it starts, tapers, and drifts sideways
+    float row = floor(t0.y * 1296.0 / 1.5), q1 = hash(vec2(row, L * 3.1)), q2 = hash(vec2(row, L * 7.3 + 1.0));
+    float len = 1.0 + s * (8.0 + 56.0 * q1 * q1), off = q2 * len + uTime * (q1 - 0.5) * 50.0 * s;
+    float x = t0.x * 720.0 + off, di = floor(x / len), fr = fract(x / len);
+    keep = (hash(vec2(di, row + L * 13.0)) < d ? 1.0 : 0.0) * (1.0 - 0.8 * fr * s);
+    // splattered: some of each dash has flecked away
+    keep *= step(0.3 * s, hash(floor(t0 * vec2(360.0, 648.0)) + L));
+    if (keep <= 0.0){ hs = 0.0; return vec4(0.0); }
+    t0.x = (di * len - off) / 720.0;
+  }
+  vec2 vuv = vec2(uV.x / (uFigH * AR), -uV.y / uFigH), ts = t0;
+  for (int i = 0; i < 5; i++){ if (!full && i > 1) break; ts = t0 + vuv * (height(ts, L) - 0.55); }
+  hs = height(ts, L);
+  vec2 px = ts * vec2(720.0, 1296.0);
+  vec4 l1 = textureLod(uLo, vec3(ts, L), 0.8) * inBox(ts);
+  vec4 l2 = textureLod(uLo, vec3(ts, L), 2.2) * inBox(ts);
+  vec4 l3 = textureLod(uLo, vec3(ts, L), 3.0) * inBox(ts);
+  float core = smoothstep(0.75, 0.98, l1.a);
+  vec2 tj = ts + (vec2(hash(px * 1.3 + L), hash(px * 2.1 + L + 7.0)) - 0.5) * 0.02 * (1.0 - core);
+  vec4 c = inBox(tj) > 0.5 ? texture(uTex, vec3(tj, L)) : vec4(0.0);
+  vec3 blurC = l2.rgb / max(l2.a, 1e-3);
+  float aIn = c.a * smoothstep(0.42, 0.9, l1.a + 0.35 * (vnoise(px / 7.0 + L * 11.0) - 0.5));
+  float sz = vnoise(px / 45.0 + L * 3.0) > 0.6 ? 2.0 : 1.0;
+  float dens = clamp(l1.a * 0.55 + l2.a * 0.55 + l3.a * 0.45, 0.0, 1.0);
+  dens = dens * dens * (0.4 + 1.1 * vnoise(px / 18.0 + L * 17.0));
+  float a = max(aIn, dens > hash(floor(px / sz) + L * 31.0) ? 1.0 : 0.0);
+  vec3 rgb = mix(blurC * (0.88 + 0.24 * hash(floor(px / sz) + 3.0)), mix(c.rgb, blurC, 0.35 * (1.0 - core)), aIn / max(a, 1e-3));
+  // a round hole wherever a speck has left; the same specks stay lifted across cuts
+  if (full && inf * 1.1 > 0.001){
+    vec2 gc = ts * uGrid, toPx = vec2(uFigH * AR, uFigH) * uRes.y * uZoom / uGrid;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
+      vec2 cell = floor(gc) + vec2(i, j);
+      float r1 = hash(cell + 0.5), r2 = hash(cell + 17.1), r3 = hash(cell + 41.7), r4 = hash(cell + 73.3);
+      vec2 d = (gc - cell - vec2(r1, r2)) * toPx;
+      float rad = uPx * (1.0 + 1.4 * r4) * 0.5 + 0.5;
+      if (inf * 1.1 > r3 && dot(d, d) < rad * rad) a = 0.0;
+    }
+  }
+  return vec4(rgb, a * keep);
+}
+void main(){
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  p = uZoomAt + (p - uZoomAt) / uZoom;
+  vec2 dq = p - uFinger;
+  float inf = uG * exp(-dot(dq, dq) / (uSig * uSig));
+  vec2 t = figUV(p);
+  // a stack of prints: newest on top covers the rest; each older one sits a step back, smaller, higher, paler
+  vec3 col = vec3(0.0);
+  float tr = 1.0;
+  vec2 vuv = vec2(uV.x / (uFigH * AR), -uV.y / uFigH);
+  for (int i = 0; i < 6; i++){
+    if (i >= uK || tr < 0.01) break;
+    if (uSO[i] < 0.004) continue;
+    vec4 X = uSX[i], Sb = uSS[i], Bb = uSB[i];
+    vec2 tl = figUV(uFigC + (p - uFigC - X.yz) / X.x) - vuv * 0.3 * X.w;
+    vec2 m = Bb.xy + (tl - Sb.xy) / (Sb.zw - Sb.xy) * (Bb.zw - Bb.xy);
+    float hs;
+    vec4 c = shade(uSL[i], m, inf, i == 0, uSK[i], uSD[i], hs);
+    float a = c.a * uSO[i];
+    if (a <= 0.0) continue;
+    vec3 g = mix(grade(c.rgb), vec3(1.0), 0.72 * (1.0 - exp(-0.45 * max(X.w, 0.0))));
+    col += tr * a * g; tr *= 1.0 - a;
+  }
+  col += tr;
+  col += (hash(gl_FragCoord.xy + fract(uFrame * 0.618) * 913.0) - 0.5) * 0.045;
+  o = vec4(col, 1.0);
+}`;
+const VS = `#version 300 es
+void main(){ vec2 v = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0); }`;
 
-<!-- home: pile of name cards + publications -->
-<section id="home" class="view">
-<canvas id="pile"></canvas>
-<header><button id="reset">the white show archive</button>
-<nav><button data-go="#/about">about</button><button data-go="#/classlist">classlist</button><button data-go="#/submit">memory submission</button><button id="hide">hide publications</button></nav></header>
-<div id="pubs"></div></section>
+// specks: one point per cell of the photo, resting invisibly until the finger lifts it
+const PVS = `#version 300 es
+precision highp float;
+precision highp sampler2DArray;
+uniform sampler2DArray uTex, uH;
+uniform float uLayer, uPrev, uFigH, uZoom, uG, uSig, uTime, uAsp, uPx, uShadow;
+uniform vec2 uFigC, uZoomAt, uFinger, uV, uGrid;
+out vec4 vC;
+out float vZ;
+${COMMON}
+void main(){
+  float id = float(gl_VertexID);
+  vec2 cell = vec2(mod(id, uGrid.x), floor(id / uGrid.x));
+  float r1 = hash(cell + 0.5), r2 = hash(cell + 17.1), r3 = hash(cell + 41.7), r4 = hash(cell + 73.3);
+  vec2 uv = (cell + vec2(r1, r2)) / uGrid;
+  // a speck carries the current look's colour, or the last look's where the current one has nothing
+  float L = uLayer;
+  vec4 c = textureLod(uTex, vec3(uv, L), 0.0);
+  if (c.a < 0.5 && uPrev >= 0.0){ L = uPrev; c = textureLod(uTex, vec3(uv, L), 0.0); }
+  float h = textureLod(uH, vec3(uv, L), 0.7).r;
+  vec2 rest = uFigC + vec2((uv.x - 0.5) * uFigH * AR, (0.5 - uv.y) * uFigH) - uV * (h - 0.55);
+  vec2 dq = rest - uFinger;
+  float inf = uG * exp(-dot(dq, dq) / (uSig * uSig));
+  // how far along its flight this speck is; it glides back and vanishes as it lands
+  float k = clamp((inf * 1.1 - r3) / 0.35, 0.0, 1.0);
+  if (c.a < 0.5 || k <= 0.0){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+  k = k * k * (3.0 - 2.0 * k);
+  float an = (r4 - 0.5) * 1.8;
+  vec2 dir = mat2(cos(an), sin(an), -sin(an), cos(an)) * normalize(dq + 1e-5);
+  float z = k * (0.15 + 0.85 * r2) * 0.5;
+  vec2 pos = rest + dir * k * (0.015 + 0.2 * r1 * r1);
+  pos += k * 0.012 * vec2(sin(uTime * (1.3 + r4) + r1 * 40.0), cos(uTime * (1.1 + r2) + r3 * 40.0));
+  float fade = 1.0 - 0.6 * smoothstep(0.5, 1.0, k * r1);
+  if (uShadow > 0.5){
+    // each risen speck leaves a faint soft shadow on the surface below it
+    pos += vec2(0.02, -0.03) * z;
+    pos = uZoomAt + (pos - uZoomAt) * uZoom;
+    gl_Position = vec4(pos.x * 2.0 / uAsp, pos.y * 2.0, 0.0, 1.0);
+    gl_PointSize = uPx * (2.0 + 2.0 * r4) * (1.0 + z * 2.0);
+    vZ = 1.0;
+    vC = vec4(0.0, 0.0, 0.0, 0.07 * smoothstep(0.0, 0.2, z) * fade);
+    return;
+  }
+  // risen specks swing further with the view and grow as they come closer
+  pos -= uV * z * 3.0;
+  pos = uZoomAt + (pos - uZoomAt) * uZoom * (1.0 + z * 0.5);
+  gl_Position = vec4(pos.x * 2.0 / uAsp, pos.y * 2.0, 0.0, 1.0);
+  gl_PointSize = uPx * (1.0 + 1.4 * r4) * (1.0 + z * 1.6);
+  vZ = z;
+  // they tumble as they drift, catching more or less light, so white specks still read on white
+  float tilt = 0.5 + 0.5 * sin(uTime * (2.0 + 3.0 * r2) + r4 * 60.0);
+  vC = vec4(grade(c.rgb) * mix(1.0, 0.68 + 0.32 * tilt, smoothstep(0.0, 0.3, k)), 1.0) * fade;
+}`;
+const PFS = `#version 300 es
+precision highp float;
+in vec4 vC;
+in float vZ;
+out vec4 o;
+void main(){
+  // nearer specks are bigger and softer, like they've come out of focus
+  float r = length(gl_PointCoord - 0.5) * 2.0, soft = vZ > 0.99 ? 1.0 : 0.2 + vZ * 0.8;
+  o = vC * (1.0 - smoothstep(1.0 - soft, 1.0, r)) * (vZ > 0.99 ? 1.0 : 1.0 - vZ * 0.4);
+}`;
 
-<section id="about" class="view page"><button class="back" data-back="#/home">back</button>
-<div><h1>about</h1><p class="tx">The White Show Archive is a living, collective archive of the people, objects and memories of the Central Saint Martins White Show. It grows through the contributions of the people who made it.</p></div></section>
+function program(vs, fs){
+  const p = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]){
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {};
+  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++){ const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); }
+  gl.useProgram(p);
+  for (const [n, unit] of [['uTex', 0], ['uLo', 1], ['uH', 2]]) if (u[n]) gl.uniform1i(u[n], unit);
+  return { p, u };
+}
+const BASE = program(VS, FS), SPECK = program(PVS, PFS);
+const set = (P, n, ...v) => { const l = P.u[n]; if (l) gl['uniform' + v.length + 'f'](l, ...v); };
 
-<section id="classlist" class="view page"><button class="back" data-back="#/home">back</button>
-<div><h1>classlist</h1><p class="meta"><button class="btn" data-go="#/lookup">lookup</button></p><div id="cl"></div></div></section>
+// ---------- looks ----------
+const [manifest, content] = await Promise.all(['looks/looks.json', 'content/content.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+// one pass through the years: each year's looks, then its backstage prints; the sketches last, then the black page and round again
+const rank = l => l.kind === 'print' ? 1 : l.kind === 'sketch' ? 2 : 0;
+const order = manifest.looks.map((l, i) => i).filter(i => !manifest.looks[i].skip)
+  .sort((a, b) => manifest.looks[a].year - manifest.looks[b].year || rank(manifest.looks[a]) - rank(manifest.looks[b]) || a - b);
+const layerOf = new Map(order.map((i, L) => [i, L]));
+const N = order.length, TW = manifest.w, TH = manifest.h, AR = TW / TH, LW = TW / 4, LH = TH / 4, HW = TW / 2, HH = TH / 2;
+function array(unit, fmt, w, h, levels){
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t);
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, fmt, w, h, N);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, levels > 1 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+const tex = array(0, gl.RGBA8, TW, TH, 1), lo = array(1, gl.RGBA8, LW, LH, 4), hgt = array(2, gl.R8, HW, HH, 3);
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+const sc = document.createElement('canvas'); sc.width = LW; sc.height = LH;
+const sctx = sc.getContext('2d', { willReadFrequently: true });
+const loaded = new Set(), regions = {}, stats = {}, alphas = {}, pixels = {}, depths = {};
+// head, chest, hips, legs, measured from the silhouette; colour and fill measured over the whole figure
+function measure(i, alpha, px){
+  let y0 = LH, y1 = 0, n = 0, wht = 0, sat = 0, X0 = LW, X1 = 0;
+  const sum = [0, 0, 0];
+  for (let k = 0; k < alpha.length; k++){
+    if (alpha[k] <= 128) continue;
+    const r = px[k * 4], g = px[k * 4 + 1], b = px[k * 4 + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    n++; sum[0] += r; sum[1] += g; sum[2] += b;
+    if (mn > 190 && mx - mn < 28) wht++;
+    sat += mx ? (mx - mn) / mx : 0;
+    const x = k % LW, y = (k / LW) | 0;
+    X0 = Math.min(X0, x); X1 = Math.max(X1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const out = [];
+  for (const [a, b] of [[0, 0.15], [0.15, 0.42], [0.42, 0.64], [0.64, 1]]){
+    const ya = Math.round(y0 + (y1 - y0) * a), yb = Math.round(y0 + (y1 - y0) * b);
+    let xa = LW, xb = 0;
+    for (let y = ya; y <= yb; y++) for (let x = 0; x < LW; x++) if (alpha[y * LW + x] > 128){ xa = Math.min(xa, x); xb = Math.max(xb, x); }
+    out.push(xb > xa ? [xa / LW, ya / LH, (xb + 1) / LW, (yb + 1) / LH] : null);
+  }
+  const hex = '#' + sum.map(v => Math.round(v / Math.max(n, 1)).toString(16).padStart(2, '0')).join('');
+  const box = [X0 / LW, y0 / LH, (X1 + 1) / LW, (y1 + 1) / LH];
+  stats[i] = { hex, white: wht / Math.max(n, 1), sat: sat / Math.max(n, 1), box, fill: n / Math.max(1, (X1 - X0 + 1) * (y1 - y0 + 1)), aspect: (box[2] - box[0]) * AR / (box[3] - box[1]) };
+  regions[i] = out;
+}
+const qs = new URLSearchParams(location.search).get('start');
+const start = qs !== null ? +qs % order.length : Math.floor(Math.random() * order.length);
+const layerAt = k => order[(((k + start) % order.length) + order.length) % order.length];
+let mipTimer = 0;
+const remip = () => {
+  clearTimeout(mipTimer);
+  mipTimer = setTimeout(() => {
+    for (const [u, t] of [[1, lo], [2, hgt]]){ gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }
+  }, 30);
+};
+order.forEach(i => {
+  const L = layerOf.get(i), id = String(i).padStart(2, '0');
+  const im = new Image();
+  im.onload = () => {
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, L, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    sctx.clearRect(0, 0, LW, LH); sctx.drawImage(im, 0, 0, LW, LH);
+    const px = sctx.getImageData(0, 0, LW, LH).data, alpha = new Uint8Array(LW * LH), pm = new Uint8Array(px.length);
+    for (let k = 0; k < alpha.length; k++){
+      const A = px[k * 4 + 3]; alpha[k] = A;
+      for (let c = 0; c < 3; c++) pm[k * 4 + c] = px[k * 4 + c] * A / 255;
+      pm[k * 4 + 3] = A;
+    }
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D_ARRAY, lo);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, L, LW, LH, 1, gl.RGBA, gl.UNSIGNED_BYTE, pm);
+    measure(i, alpha, px); alphas[i] = alpha; pixels[i] = px;
+    remip(); loaded.add(i);
+  };
+  im.src = `looks/${id}.webp`;
+  // depth is optional: without it the look just stays flat
+  const hm = new Image();
+  hm.onload = () => {
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D_ARRAY, hgt);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, L, HW, HH, 1, gl.RED, gl.UNSIGNED_BYTE, hm);
+    sctx.clearRect(0, 0, LW, LH); sctx.drawImage(hm, 0, 0, LW, LH);
+    const d = sctx.getImageData(0, 0, LW, LH).data, dd = new Uint8Array(LW * LH);
+    for (let k = 0; k < dd.length; k++) dd[k] = d[k * 4];
+    depths[i] = dd; remip();
+  };
+  hm.src = `looks/${id}.png`;
+});
 
-<section id="lookup" class="view page"><button class="back" data-back="#/classlist">back</button>
-<div><h1>lookup</h1><input id="q" placeholder="search a name" autocomplete="off"><ul id="res"></ul></div></section>
+// ---------- tracking boxes ----------
+// a different handful each cut: tiny ones on details, big ones on the body, sometimes the whole figure
+const nameKey = n => key((content.alias || {})[n] || n);
+// a look's scent: its designer's own diary if they wrote one, else one from the same show
+function scentFor(i){
+  const L = manifest.looks[i]; if (L.kind) return null;
+  const own = content.scent.find(s => nameKey(s.by) === nameKey(L.name));
+  const pool = content.scent.filter(s => s.year === L.year);
+  return own || (pool.length ? pool[i % pool.length] : null);
+}
+function boxesFor(i){
+  const R = regions[i], st = stats[i], A = alphas[i], PX = pixels[i], L = manifest.looks[i], f3 = v => v.toFixed(3), rnd = Math.random;
+  const must = [], bx = st.box, bw = bx[2] - bx[0], bh = bx[3] - bx[1];
+  if (L.kind === 'print'){
+    // on a photo the text goes in the white around it: credit under the print, quote over it
+    must.push({ b: [bx[0], bx[3] + 0.012, bx[2], bx[3] + 0.1], lines: [`['credit']`, L.credit] });
+    if (L.quote) must.push({ b: [bx[0] - 0.04, bx[1] - 0.22, bx[2] + 0.04, bx[1] - 0.012], lines: [`['quote']   ${L.by}`, `‘${L.quote}’`] });
+  } else if (L.kind === 'sketch') must.push({ b: [bx[0] - 0.02, bx[1] - 0.01, bx[0] + bw * 0.5, bx[1] + bh * 0.22], lines: [`['scan']   page ${L.page} of ${content.pubs[L.pub].pages}`] });
+  else {
+    const sc = scentFor(i);
+    if (sc && R[2]) must.push({ b: [bx[0] - 0.04, R[2][1], bx[2] + 0.04, Math.min(1, bx[3] + 0.01)], lines: [`['scent']   ${sc.show}, ${sc.by}`, ...sc.note.split('\n').map((t, k, a) => (k ? '' : '‘') + t + (k === a.length - 1 ? '’' : '')), sc.desc] });
+    const q = manifest.looks.find(p => p.kind === 'print' && p.quote && nameKey(p.by) === nameKey(L.name));
+    if (q && R[1]) must.push({ b: [bx[0] - 0.03, R[0] ? R[0][1] : bx[1], bx[2] + 0.03, R[1][3]], lines: [`['quote']   ${q.by}`, `‘${q.quote}’`] });
+  }
+  const meta = [
+    L.kind ? [`['${L.kind === 'print' ? 'slide' : 'page'}']   ${L.page} of ${content.pubs[L.pub].pages}`, L.kind === 'print' ? `${L.year}` : '', ''] : [`['show']   ${L.account}`, `${L.year}`, `look ${L.n} of ${L.of}`],
+    [`['rgb']   ${st.hex}`, `white ${f3(st.white)}`, `sat ${f3(st.sat)}`],
+    [`['bbox']   ${st.box.map(f3).join(' ')}`, `fill ${f3(st.fill)}`, `aspect ${f3(st.aspect)}`],
+  ].sort(() => rnd() - 0.5);
+  const hang = ([u0, v0, u1, v1]) => {
+    const wd = u1 - u0, left = rnd() > 0.5;
+    return left ? [u0 - wd * (0.05 + 0.25 * rnd()), v0, u0 + wd * (0.3 + 0.5 * rnd()), v1] : [u0 + wd * (0.2 + 0.5 * rnd()), v0, u1 + wd * (0.05 + 0.25 * rnd()), v1];
+  };
+  const detail = () => {
+    for (let tries = 0; tries < 40; tries++){
+      const x = (rnd() * LW) | 0, y = (rnd() * LH) | 0;
+      if (A[y * LW + x] < 200) continue;
+      const fw = st.box[2] - st.box[0], s = fw * (0.04 + 0.32 * Math.pow(rnd(), 2.2)), asp = 0.5 + 1.5 * rnd();
+      const b = [x / LW - s / 2, y / LH - s * asp * AR / 2, x / LW + s / 2, y / LH + s * asp * AR / 2];
+      let n = 0, on = 0, wh = 0; const sum = [0, 0, 0];
+      for (let yy = Math.max(0, (b[1] * LH) | 0); yy < Math.min(LH, b[3] * LH); yy++) for (let xx = Math.max(0, (b[0] * LW) | 0); xx < Math.min(LW, b[2] * LW); xx++){
+        const k = yy * LW + xx; n++;
+        if (A[k] > 128){ on++; for (let c = 0; c < 3; c++) sum[c] += PX[k * 4 + c]; if (Math.min(PX[k * 4], PX[k * 4 + 1], PX[k * 4 + 2]) > 190) wh++; }
+      }
+      const hex = '#' + sum.map(v => Math.round(v / Math.max(on, 1)).toString(16).padStart(2, '0')).join('');
+      return { b, lines: [`['px']   ${hex}`, `white ${f3(wh / Math.max(on, 1))}`, `cover ${f3(on / Math.max(n, 1))}`] };
+    }
+    return null;
+  };
+  const pool = [];
+  if (R[0] && !L.kind) pool.push({ b: hang(R[0]), lines: [`['handle']   ${L.handle ? '@' + L.handle : L.name}`, L.code, L.date] });
+  if (L.kind !== 'print') for (let k = 1; k < 4; k++) if (R[k]) pool.push({ b: hang(R[k]), lines: meta[k - 1] });
+  if (rnd() < 0.3 && !L.kind) pool.push({ b: [st.box[0] - 0.02, st.box[1] - 0.01, st.box[2] + 0.02, st.box[3] + 0.01], lines: [`['blob']   ${L.name.toLowerCase().replace(/\s+/g, '_')}`, `${L.n} / ${L.of}`, L.date] });
+  for (let k = 0; k < (L.kind === 'print' ? 2 : 4); k++){ const d = detail(); if (d) pool.push(d); }
+  pool.sort(() => rnd() - 0.5);
+  const n = Math.max(1, [1, 2, 2, 3, 3, 4, 5, 6][(rnd() * 8) | 0] - must.length);
+  return [...must, ...pool.slice(0, n)].map(o => {
+    const cu = Math.min(LW - 1, Math.max(0, ((o.b[0] + o.b[2]) / 2 * LW) | 0)), cv = Math.min(LH - 1, Math.max(0, ((o.b[1] + o.b[3]) / 2 * LH) | 0));
+    return { ...o, h: depths[i] ? depths[i][cv * LW + cu] / 255 : 0 };
+  });
+}
 
-<section id="folder" class="view page"><button class="back" data-back="#/classlist">back</button><div id="fo"></div></section>
-<section id="submit" class="view page"><button class="back" data-back="#/home">back</button><div id="su"></div></section>
-<!-- publication: assemble the torn cover page (optional), then read the pages -->
-<section id="assemble" class="view"><button class="back" data-back="#/home">back</button><p id="asm-title"></p>
-<div id="asm-stage"><div id="asm-frame"></div></div><button id="asm-open" class="btn">open publication</button></section>
-<section id="pub" class="view page"><button class="back" data-back="#/home">back</button><p id="pgn" aria-hidden="true"></p><div id="pb"></div>
-<div id="zoom" hidden><button class="back" id="zclose">close</button><img alt=""></div></section>
+// ---------- state ----------
+const S = { sheet: false, drawn: false, held: false, blackUntil: 0, flipped: false, down: null, hover: false, k: 0, hold: false, holdStart: 0, nextFlip: 0, releasedAt: -1e9, zoom: 1, kick: 0, g: 0, finger: [0, 0], fingerT: [0, 0], V: [0, 0], boxes: [], boxesFor: -1, slots: [] };
+const say = (a, b) => { label.querySelector('.name').textContent = a; label.querySelector('.year').textContent = b; };
+function credit(){
+  const l = manifest.looks[layerAt(S.k)];
+  say(l.name, l.kind === 'sketch' ? `page ${l.page}` : l.year);
+}
+// what a look opens: its person, or the publication at its page
+function openFor(i){
+  const l = manifest.looks[i];
+  if (l.kind) UI.openReader(l.pub, l.page); else UI.openPerson(UI.pk(l.name));
+}
+const blackEl = document.getElementById('black'), dot = document.getElementById('dot');
+let blackTimer = 0;
+function black(ms){
+  blackEl.style.display = 'block'; say('Sketch archive', 'page 2'); S.blackUntil = performance.now() + ms;
+  clearTimeout(blackTimer); blackTimer = setTimeout(() => { blackEl.style.display = 'none'; credit(); }, ms);
+}
+function jump(i){
+  const idx = order.indexOf(i); if (idx < 0) return;
+  S.k = idx - start;
+  const now = performance.now();
+  if (S.slots[0]) S.slots[0].sup = now;
+  S.slots.unshift({ L: layerOf.get(i), i, t0: now, sup: 0, dur: 380 });
+  S.slots.length = Math.min(S.slots.length, 6); credit();
+}
+const UI = sheets({ manifest, content, jump, box: i => stats[i] && stats[i].box, onOpen: () => { S.sheet = true; S.hold = false; S.drawn = false; }, onClose: () => { S.sheet = false; } });
+document.getElementById('title').onclick = () => UI.openAbout();
+document.getElementById('submit').onclick = () => UI.openMemory();
+label.onclick = () => openFor(layerAt(S.k));
+const buzz = ms => { if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(ms); };
+const sheetXY = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / r.height, -(e.clientY - r.top - r.height / 2) / r.height]; };
+function flip(gap = 380){
+  for (let j = 1; j <= order.length; j++) if (loaded.has(layerAt(S.k + j))){ S.k += j; break; }
+  // the new look joins the front of the stack; the one it replaces starts to sink and fade
+  const now = performance.now(), i = layerAt(S.k);
+  if (S.slots[0]) S.slots[0].sup = now;
+  S.slots.unshift({ L: layerOf.get(i), i, t0: now, sup: 0, dur: Math.max(90, Math.min(380, gap * 0.9)) });
+  S.slots.length = Math.min(S.slots.length, 6);
+  S.kick = 0.006; buzz(3); credit(); S.flipped = true; if (S.hold) S.held = true;
+  // the seam where the archive loops: one frame of the black page
+  if ((((S.k + start) % order.length) + order.length) % order.length === 0) black(Math.max(110, gap * 2));
+}
+canvas.addEventListener('pointerdown', e => {
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  const now = performance.now();
+  S.hold = true; S.holdStart = now; S.nextFlip = now + 320; S.fingerT = sheetXY(e); S.finger = S.fingerT.slice();
+  S.down = { t: now, x: e.clientX, y: e.clientY }; S.flipped = false;
+  buzz(6);
+});
+// a quick tap on the figure opens what it is; a hold flashes through the archive instead
+function tap(e){
+  const i = layerAt(S.k), A = alphas[i]; if (!A || !S.figH) return;
+  const [x, y] = sheetXY(e), u = (x - S.figC[0]) / (S.figH * AR) + 0.5, v = 0.5 - (y - S.figC[1]) / S.figH;
+  const cx = Math.round(u * LW), cy = Math.round(v * LH);
+  for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){
+    const xx = cx + dx, yy = cy + dy;
+    if (xx >= 0 && yy >= 0 && xx < LW && yy < LH && A[yy * LW + xx] > 60) return openFor(i);
+  }
+}
+canvas.addEventListener('pointermove', e => {
+  if (!S.hold && e.pointerType !== 'mouse') return;
+  const p = sheetXY(e);
+  if (!S.hold && !S.hover) S.finger = p.slice();
+  S.hover = e.pointerType === 'mouse'; S.fingerT = p;
+});
+canvas.addEventListener('pointerleave', () => { S.hover = false; S.releasedAt = performance.now(); });
+const release = () => { if (S.hold){ S.hold = false; S.releasedAt = performance.now(); } };
+canvas.addEventListener('pointerup', e => {
+  const d = S.down, quick = d && !S.flipped && performance.now() - d.t < 300 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10;
+  S.down = null; release();
+  if (quick) tap(e);
+});
+canvas.addEventListener('pointercancel', release);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-<!-- invitation pages (easter eggs) -->
-<dialog id="inv" aria-labelledby="ititle"><div class="panel-head"><p>found in the archive</p><button id="iclose">Close</button></div><div class="panel-content" id="ib"></div></dialog>
+// ---------- loop ----------
+const GRADE = new URLSearchParams(location.search).get('grade') === '0' ? 0 : 1;
+const dpr = Math.min(devicePixelRatio || 1, 3), gdpr = Math.min(dpr, 2), vao = gl.createVertexArray(), GRID = [240, 432];
+const ease = (x, t, tau, dt) => x + (t - x) * (1 - Math.exp(-dt / tau));
+let prev = performance.now(), frameN = 0;
+function frame(now){
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now; frameN++;
+  const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr), gw = Math.round(innerWidth * gdpr), gh = Math.round(innerHeight * gdpr);
+  if (hud.width !== w || hud.height !== h){ hud.width = w; hud.height = h; }
+  if (canvas.width !== gw || canvas.height !== gh){ canvas.width = gw; canvas.height = gh; }
+  const asp = w / h, figH = Math.min(0.7, 0.78 * asp / AR), figC = [0, 0.018], T = now / 1000;
+  S.figH = figH; S.figC = figC;
+  // behind an open page the stack holds still: draw it once, then stop
+  if (S.sheet && S.drawn){ requestAnimationFrame(frame); return; }
+  S.drawn = S.sheet;
 
-<script src="js/data.js"></script>
-<script src="js/publications.js"></script>
-<script src="js/assembly.js"></script>
-<script src="js/pile.js"></script>
-<script src="js/app.js"></script>
-</body></html>
+  const t = (now - S.holdStart) / 1000;
+  if (S.hold && now >= S.nextFlip){ const gap = Math.max(55, 300 * Math.exp(-t / 1.1)); flip(gap); S.nextFlip = now + gap; }
+  S.g = ease(S.g, S.hold ? 1 : 0, S.hold ? 0.12 : 0.45, dt);
+  S.zoom = ease(S.zoom, S.hold ? 1 + 0.09 * (1 - Math.exp(-t / 1.6)) : 1, S.hold ? 0.35 : 0.55, dt);
+  S.kick = ease(S.kick, 0, 0.14, dt);
+  for (const i of [0, 1]) S.finger[i] = ease(S.finger[i], S.fingerT[i], 0.05, dt);
+  // the view leans away from the pointer; left alone it sways a little so the depth shows
+  const VT = S.hold || S.hover ? [-0.14 * S.finger[0], -0.1 * (S.finger[1] - figC[1])] : [0.02 * Math.sin(T * 0.55), 0.01 * Math.sin(T * 0.41)];
+  for (const i of [0, 1]) S.V[i] = ease(S.V[i], Math.max(-0.04, Math.min(0.04, VT[i])), 0.5, dt);
+  const layer = layerAt(S.k), ready = loaded.has(layer), Lr = layerOf.get(layer);
+  if (ready && !label.textContent.trim()) credit();
+  dot.classList.toggle('off', !(ready && !S.hold && !S.sheet && now - S.releasedAt > 450));
+  const Z = S.zoom + S.kick, sig = 0.05 + 0.035 * S.g;
+  if (!S.slots.length && ready) S.slots = [{ L: Lr, i: layer, t0: -1e9, sup: 0 }];
+  // each look rises from behind as it arrives, then sinks back and fades as newer ones come in
+  let rec = 0;
+  for (const [n, sl] of S.slots.entries()){
+    const pa = Math.min(1, Math.max(0, (now - sl.t0) / (sl.dur || 380))), p = pa * pa * (3 - 2 * pa);
+    sl.r = rec; sl.p = p;
+    sl.o = Math.min(1, p / 0.4);
+    // older looks stay whole, a little streaky; q is the place in the stack (below 0 while still arriving from in front)
+    sl.s = Math.max(1 - p, Math.min(0.3, rec * 0.12));
+    sl.d = n ? Math.exp(-(now - sl.sup) / 2200) : 0.3 + 0.7 * p;
+    sl.q = Math.min(rec, 4.5) - 0.7 * (1 - p);
+    rec += p;
+  }
+  S.slots = S.slots.filter((sl, n) => n === 0 || sl.d > 0.04);
+  // outlines morph a little: the new look grows out of the last one's box, older ones lean toward the new one
+  const pad = b => [b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01], lerp4 = (a, b, k) => a.map((v, j) => v + (b[j] - v) * k);
+  const own = S.slots.map(sl => pad(stats[sl.i] ? stats[sl.i].box : [0, 0, 1, 1]));
+  const show0 = own[1] ? lerp4(own[1], own[0], S.slots[0].p) : own[0];
+  const shows = S.slots.map((sl, n) => n ? own[n] : show0);
+
+  gl.viewport(0, 0, gw, gh); gl.bindVertexArray(vao);
+  if (!ready){ gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+  else {
+    for (const P of [BASE, SPECK]){
+      gl.useProgram(P.p);
+      set(P, 'uRes', gw, gh); set(P, 'uAsp', asp); set(P, 'uFigH', figH); set(P, 'uFigC', ...figC);
+      set(P, 'uZoom', Z); set(P, 'uZoomAt', ...S.finger); set(P, 'uFinger', ...S.finger); set(P, 'uV', ...S.V);
+      set(P, 'uG', S.g); set(P, 'uSig', sig); set(P, 'uFrame', frameN % 1000); set(P, 'uTime', T % 1000);
+      set(P, 'uLayer', S.slots[0].L); set(P, 'uPrev', S.slots[1] ? S.slots[1].L : -1); set(P, 'uGrade', GRADE);
+      set(P, 'uGrid', ...GRID); set(P, 'uPx', 0.8 * gdpr);
+      if (P.u.uK){
+        const K = S.slots.length, f = (fn, k) => { const a = new Float32Array(6 * k); S.slots.forEach((sl, n) => fn(sl, n).forEach((v, j) => { a[n * k + j] = v; })); return a; };
+        gl.uniform1i(P.u.uK, K);
+        gl.uniform1fv(P.u['uSL[0]'], f(sl => [sl.L], 1)); gl.uniform4fv(P.u['uSX[0]'], f(sl => [1 - 0.06 * sl.q, 0, 0.045 * sl.q, sl.q], 4));
+        gl.uniform1fv(P.u['uSO[0]'], f(sl => [sl.o], 1)); gl.uniform1fv(P.u['uSK[0]'], f(sl => [sl.s], 1)); gl.uniform1fv(P.u['uSD[0]'], f(sl => [sl.d], 1));
+        gl.uniform4fv(P.u['uSB[0]'], f((sl, n) => own[n], 4)); gl.uniform4fv(P.u['uSS[0]'], f((sl, n) => shows[n], 4));
+      }
+    }
+    gl.useProgram(BASE.p); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (S.g > 0.003){
+      gl.useProgram(SPECK.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      for (const sh of [1, 0]){ set(SPECK, 'uShadow', sh); gl.drawArrays(gl.POINTS, 0, GRID[0] * GRID[1]); }
+    }
+  }
+
+  // tracking boxes: on while you touch or hover, gone shortly after
+  ctx.clearRect(0, 0, w, h);
+  if (ready && regions[layer] && S.boxesFor !== layer){ S.boxes = boxesFor(layer); S.boxesFor = layer; }
+  const on = (S.hold || S.hover) && !S.sheet, live = ready && !S.sheet && now > S.blackUntil && (on || now - S.releasedAt < 450);
+  if (live){
+    const B0 = own[0], S0 = shows[0];
+    const toScreen = (u, v, d) => {
+      u = S0[0] + (u - B0[0]) / (B0[2] - B0[0]) * (S0[2] - S0[0]); v = S0[1] + (v - B0[1]) / (B0[3] - B0[1]) * (S0[3] - S0[1]);
+      let x = (u - 0.5) * figH * AR + figC[0] - S.V[0] * (d - 0.55), y = (0.5 - v) * figH + figC[1] - S.V[1] * (d - 0.55);
+      x = S.finger[0] + (x - S.finger[0]) * Z; y = S.finger[1] + (y - S.finger[1]) * Z;
+      return [w / 2 + x * h, h / 2 - y * h];
+    };
+    const fx = w / 2 + S.finger[0] * h, fy = h / 2 - S.finger[1] * h;
+    const fs = Math.round(7.5 * dpr), lh = fs * 1.25, m = 10 * dpr;
+    ctx.font = `${fs}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    ctx.lineWidth = 1;
+    const wrap = (t, mw) => {
+      if (!t || ctx.measureText(t).width <= mw) return [t];
+      const out = []; let cur = '';
+      for (const wd of t.split(' ')){ const nx = cur ? cur + ' ' + wd : wd; if (ctx.measureText(nx).width > mw && cur){ out.push(cur); cur = wd; } else cur = nx; }
+      return cur ? [...out, cur] : out;
+    };
+    const taken = [], free = (x, y, wd, ht) => {
+      if (taken.some(r => x < r[0] + r[2] && x + wd > r[0] && y < r[1] + r[3] && y + ht > r[1])) return false;
+      taken.push([x, y, wd, ht]); return true;
+    };
+    for (const b of S.boxes){
+      let [ax, ay] = toScreen(b.b[0], b.b[1], b.h), [bx, by] = toScreen(b.b[2], b.b[3], b.h);
+      ax = Math.max(m, ax); bx = Math.min(w - m, bx); ay = Math.max(m, ay); by = Math.min(h - m, by);
+      if (bx - ax < 4 || by - ay < 4) continue;
+      const jx = S.hold ? Math.round((Math.random() - 0.5) * 2 * dpr * S.g) : 0;
+      const hot = on && fx > ax && fx < bx && fy > ay && fy < by;
+      ctx.strokeStyle = hot ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.3)';
+      ctx.fillStyle = hot ? 'rgba(0,0,0,0.82)' : 'rgba(0,0,0,0.62)';
+      ctx.strokeRect(Math.round(ax + jx) + 0.5, Math.round(ay) + 0.5, Math.round(bx - ax), Math.round(by - ay));
+      const lines = [b.lines[0], '', ...b.lines.slice(1).filter(t => t !== undefined).flatMap(t => wrap(String(t), bx - ax - 10 * dpr))];
+      if (hot) lines.push(`${((fx - ax) / (bx - ax)).toFixed(4)} ${((fy - ay) / (by - ay)).toFixed(4)}`);
+      // small boxes carry one line, sat just above them
+      const wide = Math.max(...lines.map(s => ctx.measureText(s).width));
+      if (by - ay < lh * lines.length + 8 * dpr || bx - ax < 70 * dpr){
+        if (free(ax, ay - 4 * dpr - fs, ctx.measureText(b.lines[0]).width, fs + 2 * dpr)) ctx.fillText(b.lines[0], ax + jx, ay - 4 * dpr);
+      } else if (free(ax + 4 * dpr, ay + 4 * dpr, wide, lh * lines.length)) lines.forEach((s, n) => ctx.fillText(s, ax + jx + 4 * dpr, ay + 4 * dpr + fs + n * lh));
+    }
+    if (on){
+      // two hairlines crossing where the pointer is
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath(); ctx.moveTo(0, Math.round(fy) + 0.5); ctx.lineTo(w, Math.round(fy) + 0.5); ctx.moveTo(Math.round(fx) + 0.5, 0); ctx.lineTo(Math.round(fx) + 0.5, h); ctx.stroke();
+      const u = (S.finger[0] - figC[0]) / (figH * AR) + 0.5, v = 0.5 - (S.finger[1] - figC[1]) / figH;
+      ctx.fillStyle = 'rgba(0,0,0,0.62)';
+      ctx.fillText(`${u.toFixed(4)}  ${v.toFixed(4)}`, fx + 5 * dpr, fy - 5 * dpr);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__reset = S;
+</script>
+</body>
+</html>
