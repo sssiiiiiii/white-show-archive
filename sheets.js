@@ -38,7 +38,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
   function show(html, cls = ''){
     clearTimeout(hideTimer); el.onscroll = null;
     const was = open && !el.hidden;
-    col.innerHTML = html; el.classList.toggle('reader', cls === 'reader'); el.scrollTop = 0; col.scrollTop = 0;
+    col.innerHTML = html; el.classList.toggle('reader', cls === 'reader'); el.classList.toggle('form', cls === 'form'); el.scrollTop = 0; col.scrollTop = 0;
     if (was) col.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
     else { el.hidden = false; el.offsetWidth; el.classList.add('in'); }
     if (!open){ open = true; onOpen(); }
@@ -49,8 +49,8 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     open = false; el.classList.remove('in'); onClose();
     hideTimer = setTimeout(() => { el.hidden = true; col.innerHTML = ''; }, 320);
   }
-  // empty space closes; anything with content in it stays
-  el.addEventListener('click', e => { if (e.target === el || e.target === col) close(); });
+  // empty space closes; anything with content in it stays, and the form only closes on its X
+  el.addEventListener('click', e => { if ((e.target === el || e.target === col) && !el.classList.contains('form')) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && open) close(); });
   col.addEventListener('click', e => {
     const t = e.target.closest('[data-do]'); if (!t) return;
@@ -60,6 +60,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     else if (what === 'jump'){ close(); jump(+a); }
     else if (what === 'classlist') openClasslist();
     else if (what === 'memory') openMemory(a);
+    else if (what === 'close') close();
   });
 
   // a thumbnail cropped to the figure (or print) inside its tall frame
@@ -115,16 +116,16 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
       <div class="acts"><button class="btn" data-do="memory|${k}">SUBMIT A MEMORY</button>${post ? `<a class="btn alt" href="${esc(post)}" target="_blank" rel="noopener">INSTAGRAM ↗&#xFE0E;</a>` : ''}</div>`);
   }
 
+  const fhead = `<div class="fh"><h1>SUBMIT A MEMORY</h1><button type="button" class="x" data-do="close" aria-label="close"></button></div>`;
   function openMemory(k){
-    show(`<form id="sf" class="mem" novalidate>${head('SUBMIT A MEMORY')}
-      <div class="row"><span class="m">01</span><div><input id="who" placeholder="whose folder? start typing a name" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    show(`<form id="sf" class="fs" novalidate>${fhead}<div class="fb">
+      <div class="row"><span class="m">FOR</span><div><input id="who" placeholder="start typing a name" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <div class="pick" role="button" tabindex="0" hidden></div><div class="sug"></div></div></div>
-      <div class="row"><span class="m">02</span><textarea class="write" name="text" rows="5" placeholder="a memory"></textarea></div>
-      <div class="row"><span class="m">03</span><div><label class="file"><input type="file" name="files" multiple accept="image/*,video/*" hidden><span class="m">[+]</span><span>add photos or video</span></label><div class="files"></div></div></div>
-      <div class="row"><span class="m">04</span><input name="contributor" placeholder="your name (optional)" autocomplete="name"></div>
-      <div class="row"><span class="m">05</span><input type="email" name="email" placeholder="email (optional, never shown)" autocomplete="email"></div>
-      <label class="row chk"><span class="m box">[ ]</span><span><input type="checkbox" name="ok" hidden>I have the right to share this, and agree it can be published after review.</span></label>
-      <div class="send"><button class="btn" disabled>SEND MEMORY</button><p class="m msg">${send ? '' : 'submissions are not open yet'}</p></div></form>`);
+      <div class="row"><span class="m">MEMORY</span><textarea class="write" name="text" rows="5" placeholder="a memory"></textarea></div>
+      <div class="row"><span class="m">PHOTOS</span><div><label class="file"><input type="file" name="files" multiple accept="image/*,video/*" hidden><span class="m">[+]</span><span>add photos or video</span></label><div class="files"></div></div></div>
+      <div class="row"><span class="m">FROM</span><input name="contributor" placeholder="your name (optional)" autocomplete="name"></div>
+      <label class="row chk"><span class="m box">[ ]</span><span><input type="checkbox" name="ok" hidden>I have the right to share this, and agree it can be published after review.</span></label></div>
+      <div class="send"><p class="m msg">${send ? '' : 'submissions are not open yet'}</p><button class="btn" disabled>SEND MEMORY</button></div></form>`, 'form');
     const f = col.querySelector('#sf'), who = f.querySelector('#who'), pick = f.querySelector('.pick'), sug = f.querySelector('.sug');
     const ta = f.querySelector('.write'), file = f.querySelector('input[type=file]'), ok = f.querySelector('input[type=checkbox]');
     const btn = f.querySelector('.btn'), msg = f.querySelector('.msg');
@@ -160,7 +161,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
       btn.disabled = true; msg.textContent = '';
       try {
         await send(fd);
-        show(`${head('SUBMIT A MEMORY')}<p class="tx">received. it will appear once reviewed.</p>`);
+        show(`<div class="fs">${fhead}<div class="fb"><p class="tx">received. it will appear once reviewed.</p></div></div>`, 'form');
       } catch (err) { msg.textContent = err.say || 'could not send. try again.'; ready(); }
     };
   }

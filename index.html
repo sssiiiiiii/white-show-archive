@@ -18,16 +18,21 @@
     font: 13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(0,0,0,.82);
     background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer;
   }
-  #title, #submit { bottom: auto; top: calc(18px + env(safe-area-inset-top)); }
-  #submit { left: auto; right: calc(20px + env(safe-area-inset-right)); color: rgba(0,0,0,.5); }
-  #label span { display: block; }
-  #label .year { color: rgba(0,0,0,.4); }
+  #title { bottom: auto; top: calc(18px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 10px 10px 4px; margin: -10px 0 0; font-weight: 500; white-space: nowrap; }
+  #submit { left: 50%; transform: translateX(-50%); bottom: calc(22px + env(safe-area-inset-bottom)); padding: 8px 14px; font-size: 12px; line-height: 1.2; font-weight: 500; white-space: nowrap; background: rgba(0,0,0,.88); color: #fff; }
+  #label { top: 50%; bottom: auto; left: 50%; transform: translateX(-50%); padding: 6px 10px; margin: -6px 0 0; font: 10.5px/1.3 Georgia, "Times New Roman", serif; color: rgba(0,0,0,.6); text-align: center; white-space: nowrap; }
+  #label .year { color: rgba(0,0,0,.38); }
+  #label .year:not(:empty)::before { content: ", "; }
   #black { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; }
   /* the press-and-hold hint; inverts against whatever is behind it */
-  #dot { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px;
+  #dot { position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px;
     color: #fff; mix-blend-mode: difference; pointer-events: none; white-space: nowrap; font: 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; transition: opacity .35s; }
   #dot i { display: block; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; }
   #dot.off { opacity: 0; }
+  #dot span { transition: opacity .35s; }
+  #dot.wait span { opacity: 0; }
+  #dot.wait i { border-color: rgba(255,255,255,.22); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
   /* panels: a frosted backdrop under a square catalogue card; mono for indices, hairline rows */
   #sheet { --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; --rule: rgba(0,0,0,.12); --paper: rgb(246,246,246);
     position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
@@ -88,9 +93,23 @@
   #sheet .btn.alt { background: none; color: rgba(0,0,0,.86); }
   #sheet .acts .btn:only-child { grid-column: 1 / -1; }
   #sheet .btn:disabled { background: rgba(0,0,0,.08); color: rgba(0,0,0,.32); cursor: default; }
-  /* memory form: numbered rows, nothing boxed */
-  #sheet .mem .row { padding-top: 14px; padding-bottom: 14px; }
-  #sheet .mem .write { min-height: 128px; overflow: hidden; }
+  /* memory form: straight on the frost, full screen; the fields scroll between a fixed title and Send */
+  #sheet.form { display: block; padding: 0; background: rgba(226,230,236,.66); -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1); }
+  #sheet.form .col { max-width: none; max-height: none; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: none; transform: none; transition: none; }
+  #sheet .fs { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #sheet .fh { flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(18px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left)); }
+  #sheet .fh h1 { line-height: 1.35; font-weight: 500; }
+  #sheet .x { position: relative; flex: none; width: 40px; height: 40px; margin: -12px -13px -12px 0; }
+  #sheet .x::before, #sheet .x::after { content: ""; position: absolute; left: 12px; top: 19.25px; width: 16px; height: 1.5px; background: rgba(0,0,0,.82); transform: rotate(45deg); }
+  #sheet .x::after { transform: rotate(-45deg); }
+  #sheet .fb { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 40px calc(20px + env(safe-area-inset-right)) 8px calc(20px + env(safe-area-inset-left)); }
+  #sheet .fb::-webkit-scrollbar { display: none; }
+  #sheet .fb > *, #sheet .send > * { max-width: 520px; }
+  #sheet .fs .row { grid-template-columns: 62px 1fr; padding: 15px 0; }
+  #sheet .fs .row:first-child { border-top: 1px solid var(--rule); }
+  #sheet .fs .row > .m:first-child { padding-top: 3px; }
+  #sheet .fs .write { min-height: 120px; overflow: hidden; }
+  #sheet .fs .tx { padding: 0; border: 0; }
   #sheet .pick { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.4; }
   #sheet .pick .m { font-size: 11px; }
   #sheet .sug button { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 9px 0 0; }
@@ -100,9 +119,9 @@
   #sheet .files .m span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #sheet .chk { cursor: pointer; font-size: 12px; line-height: 1.4; color: rgba(0,0,0,.55); }
   #sheet .chk .box { color: rgba(0,0,0,.86); padding-top: 0 !important; }
-  #sheet .send { padding: 16px; }
-  #sheet .send .btn { width: 100%; }
-  #sheet .msg { margin: 9px 0 0; }
+  #sheet .send { flex: none; padding: 10px calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); }
+  #sheet .send .btn { width: 100%; height: 52px; font-weight: 500; }
+  #sheet .msg { margin: 0 0 10px; }
   #sheet .msg:empty { display: none; }
   /* the reader: one long card over the blur, a bar with the count, entries or scanned pages below */
   #sheet.reader { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0; }
@@ -152,8 +171,8 @@
 <button id="title">THE RESET SHOW ARCHIVE</button>
 <button id="submit">SUBMIT A MEMORY</button>
 <button id="label"><span class="name"></span><span class="year"></span></button>
-<img id="black" src="pub/sketch-archive/02.jpg" alt="">
-<div id="dot" class="off"><i></i><span>PRESS AND HOLD</span></div>
+<img id="black" alt="">
+<div id="dot" class="wait"><i></i><span>PRESS AND HOLD</span></div>
 <div id="sheet" hidden><div class="col"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cold" color-interpolation-filters="sRGB">
   <feComponentTransfer><feFuncR type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/><feFuncG type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/><feFuncB type="table" tableValues="0 0 0 .018 .147 .357 .596 .816 .965 1 1"/></feComponentTransfer>
@@ -280,7 +299,7 @@ const PVS = `#version 300 es
 precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray uTex, uH;
-uniform float uLayer, uPrev, uFigH, uZoom, uG, uSig, uTime, uAsp, uPx, uShadow;
+uniform float uLayer, uPrev, uFigH, uZoom, uG, uSig, uTime, uAsp, uPx, uShadow, uDrop;
 uniform vec2 uFigC, uZoomAt, uFinger, uV, uGrid;
 out vec4 vC;
 out float vZ;
@@ -295,7 +314,7 @@ void main(){
   vec4 c = textureLod(uTex, vec3(uv, L), 0.0);
   if (c.a < 0.5 && uPrev >= 0.0){ L = uPrev; c = textureLod(uTex, vec3(uv, L), 0.0); }
   float h = textureLod(uH, vec3(uv, L), 0.7).r;
-  vec2 rest = uFigC + vec2((uv.x - 0.5) * uFigH * AR, (0.5 - uv.y) * uFigH) - uV * (h - 0.55);
+  vec2 rest = uFigC + vec2((uv.x - 0.5) * uFigH * AR, (0.5 - uv.y - uDrop) * uFigH) - uV * (h - 0.55);
   vec2 dq = rest - uFinger;
   float inf = uG * exp(-dot(dq, dq) / (uSig * uSig));
   // how far along its flight this speck is; it glides back and vanishes as it lands
@@ -415,9 +434,11 @@ const remip = () => {
     for (const [u, t] of [[1, lo], [2, hgt]]){ gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }
   }, 30);
 };
-order.forEach(i => {
+// the first look loads alone, then the rest in the order a hold will reach them
+function fetchLook(i, then){
   const L = layerOf.get(i), id = String(i).padStart(2, '0');
   const im = new Image();
+  if (then){ im.fetchPriority = 'high'; im.onerror = then; }
   im.onload = () => {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, L, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, im);
@@ -431,7 +452,7 @@ order.forEach(i => {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D_ARRAY, lo);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, L, LW, LH, 1, gl.RGBA, gl.UNSIGNED_BYTE, pm);
     measure(i, alpha, px); alphas[i] = alpha; pixels[i] = px;
-    remip(); loaded.add(i);
+    remip(); loaded.add(i); then?.();
   };
   im.src = `looks/${id}.webp`;
   // depth is optional: without it the look just stays flat
@@ -445,6 +466,10 @@ order.forEach(i => {
     depths[i] = dd; remip();
   };
   hm.src = `looks/${id}.png`;
+}
+fetchLook(layerAt(0), () => {
+  for (let j = 1; j < order.length; j++) fetchLook(layerAt(j));
+  document.getElementById('black').src = 'pub/sketch-archive/02.jpg';
 });
 
 // ---------- tracking boxes ----------
@@ -565,7 +590,7 @@ canvas.addEventListener('pointerdown', e => {
 // a quick tap on the figure opens what it is; a hold flashes through the archive instead
 function tap(e){
   const i = layerAt(S.k), A = alphas[i]; if (!A || !S.figH) return;
-  const [x, y] = sheetXY(e), u = (x - S.figC[0]) / (S.figH * AR) + 0.5, v = 0.5 - (y - S.figC[1]) / S.figH;
+  const [x, y] = sheetXY(e), u = (x - S.figC[0]) / (S.figH * AR) + 0.5, v = 0.5 - (y - S.figC[1]) / S.figH - (S.drop || 0);
   const cx = Math.round(u * LW), cy = Math.round(v * LH);
   for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){
     const xx = cx + dx, yy = cy + dy;
@@ -592,13 +617,21 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 const GRADE = new URLSearchParams(location.search).get('grade') === '0' ? 0 : 1;
 const dpr = Math.min(devicePixelRatio || 1, 3), gdpr = Math.min(dpr, 2), vao = gl.createVertexArray(), GRID = [240, 432];
 const ease = (x, t, tau, dt) => x + (t - x) * (1 - Math.exp(-dt / tau));
-let prev = performance.now(), frameN = 0;
+const FLOOR = 0.975;
+let prev = performance.now(), frameN = 0, lay = '', LAY = { figH: 0.62, figC: [0, 0.03] };
+// the look takes what is left between the title and the hold prompt, with room under it for the credit
+function layout(){
+  const H = innerHeight, above = document.getElementById('title').getBoundingClientRect().bottom + 8, below = H - dot.getBoundingClientRect().top + 50;
+  const figH = Math.max(0.3, Math.min(0.62, 0.7 * (innerWidth / H) / AR, (H - above - below) / H));
+  LAY = { figH, figC: [0, -0.5 + below / H + figH / 2] };
+}
 function frame(now){
   const dt = Math.min(0.05, (now - prev) / 1000); prev = now; frameN++;
   const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr), gw = Math.round(innerWidth * gdpr), gh = Math.round(innerHeight * gdpr);
   if (hud.width !== w || hud.height !== h){ hud.width = w; hud.height = h; }
   if (canvas.width !== gw || canvas.height !== gh){ canvas.width = gw; canvas.height = gh; }
-  const asp = w / h, figH = Math.min(0.7, 0.78 * asp / AR), figC = [0, 0.018], T = now / 1000;
+  if (lay !== innerWidth + 'x' + innerHeight){ lay = innerWidth + 'x' + innerHeight; layout(); }
+  const asp = w / h, figH = LAY.figH, figC = LAY.figC, T = now / 1000;
   S.figH = figH; S.figC = figC;
   // behind an open page the stack holds still: draw it once, then stop
   if (S.sheet && S.drawn){ requestAnimationFrame(frame); return; }
@@ -615,8 +648,12 @@ function frame(now){
   for (const i of [0, 1]) S.V[i] = ease(S.V[i], Math.max(-0.04, Math.min(0.04, VT[i])), 0.5, dt);
   const layer = layerAt(S.k), ready = loaded.has(layer), Lr = layerOf.get(layer);
   if (ready && !label.textContent.trim()) credit();
-  dot.classList.toggle('off', !(ready && !S.hold && !S.sheet && now - S.releasedAt > 450));
+  dot.classList.toggle('wait', !ready);
+  dot.classList.toggle('off', S.sheet || (ready && (S.hold || now - S.releasedAt <= 450)));
   const Z = S.zoom + S.kick, sig = 0.05 + 0.035 * S.g;
+  // the credit hangs just under the floor line and follows the hold's zoom
+  const yb = figC[1] + (0.5 - FLOOR) * figH;
+  label.style.top = (innerHeight * (0.5 - (S.finger[1] + (yb - S.finger[1]) * Z)) + 20).toFixed(1) + 'px';
   if (!S.slots.length && ready) S.slots = [{ L: Lr, i: layer, t0: -1e9, sup: 0 }];
   // each look rises from behind as it arrives, then sinks back and fades as newer ones come in
   let rec = 0;
@@ -633,16 +670,19 @@ function frame(now){
   S.slots = S.slots.filter((sl, n) => n === 0 || sl.d > 0.04);
   // outlines morph a little: the new look grows out of the last one's box, older ones lean toward the new one
   const pad = b => [b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01], lerp4 = (a, b, k) => a.map((v, j) => v + (b[j] - v) * k);
-  const own = S.slots.map(sl => pad(stats[sl.i] ? stats[sl.i].box : [0, 0, 1, 1]));
-  const show0 = own[1] ? lerp4(own[1], own[0], S.slots[0].p) : own[0];
-  const shows = S.slots.map((sl, n) => n ? own[n] : show0);
+  // every look stands on the same floor line, so the credit can sit at one place under it
+  const raw = S.slots.map(sl => stats[sl.i] ? stats[sl.i].box : [0, 0, 1, FLOOR]), sit = b => [b[0], b[1] + FLOOR - b[3], b[2], FLOOR];
+  const own = raw.map(pad), seat = raw.map(b => pad(sit(b)));
+  const show0 = seat[1] ? lerp4(seat[1], seat[0], S.slots[0].p) : seat[0];
+  const shows = S.slots.map((sl, n) => n ? seat[n] : show0);
+  S.drop = shows[0] ? shows[0][3] - own[0][3] : 0;
 
   gl.viewport(0, 0, gw, gh); gl.bindVertexArray(vao);
   if (!ready){ gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
   else {
     for (const P of [BASE, SPECK]){
       gl.useProgram(P.p);
-      set(P, 'uRes', gw, gh); set(P, 'uAsp', asp); set(P, 'uFigH', figH); set(P, 'uFigC', ...figC);
+      set(P, 'uRes', gw, gh); set(P, 'uAsp', asp); set(P, 'uFigH', figH); set(P, 'uFigC', ...figC); set(P, 'uDrop', S.drop || 0);
       set(P, 'uZoom', Z); set(P, 'uZoomAt', ...S.finger); set(P, 'uFinger', ...S.finger); set(P, 'uV', ...S.V);
       set(P, 'uG', S.g); set(P, 'uSig', sig); set(P, 'uFrame', frameN % 1000); set(P, 'uTime', T % 1000);
       set(P, 'uLayer', S.slots[0].L); set(P, 'uPrev', S.slots[1] ? S.slots[1].L : -1); set(P, 'uGrade', GRADE);
