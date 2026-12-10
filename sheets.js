@@ -34,6 +34,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
   };
 
   let open = false, hideTimer = 0, io = null;
+  const mem = new Map();
   function show(html, cls = ''){
     clearTimeout(hideTimer); io?.disconnect(); io = null;
     const was = open && !el.hidden;
@@ -103,6 +104,9 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
         <span><span class="q">‘${esc(s.note).replace(/\n/g, '<br>')}’</span><span class="d">${esc(s.desc)}</span>${ref('sensory-archive', s.page, s.show)}</span></div>`),
       ...p.quotes.map(i => `<div class="row" role="button" tabindex="0" data-do="read|collective-memory|${looks[i].page}"><span class="m">QUOTE</span>
         <span><span class="q">‘${esc(looks[i].quote)}’</span>${ref('collective-memory', looks[i].page)}</span></div>`),
+      ...(mem.get(k) || []).map(m => `<div class="row"><span class="m">MEMORY</span><span>${m.text ? `<span class="q">‘${esc(m.text).replace(/\n/g, '<br>')}’</span>` : ''}
+        ${m.by ? `<span class="d">– ${esc(m.by)}</span>` : ''}${m.files?.length ? `<span class="mf">${m.files.map(f =>
+        `<a href="${esc(f.href)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">${f.video ? '<span class="m">▶&#xFE0E;</span>' : ''}</a>`).join('')}</span>` : ''}</span></div>`),
       p.prints.length ? `<div class="row"><span class="m">PRINTS</span><span class="prints">${p.prints.map(i =>
         `<button data-do="read|collective-memory|${looks[i].page}">${crop(i, 92)}<span class="m">→ P. ${pad(looks[i].page)}</span></button>`).join('')}</span></div>` : ''];
     show(`${head(esc(p.name.toUpperCase()), years(p))}
@@ -157,7 +161,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
       try {
         await send(fd);
         show(`${head('SUBMIT A MEMORY')}<p class="tx">received. it will appear once reviewed.</p>`);
-      } catch { msg.textContent = 'could not send. try again.'; ready(); }
+      } catch (err) { msg.textContent = err.say || 'could not send. try again.'; ready(); }
     };
   }
 
@@ -185,5 +189,7 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     if (n > 1) requestAnimationFrame(() => col.querySelector(`#pg${n}`).scrollIntoView({ block: 'start' }));
   }
 
-  return { openAbout, openClasslist, openPerson, openMemory, openReader, close, people, pk, isOpen: () => open };
+  // approved memories from the sheet, newest first under each person
+  const memories = list => { mem.clear(); for (const m of list.slice().sort((a, b) => b.time - a.time)) if (people.has(m.person)) { if (!mem.has(m.person)) mem.set(m.person, []); mem.get(m.person).push(m); } };
+  return { openAbout, openClasslist, openPerson, openMemory, openReader, close, memories, people, pk, isOpen: () => open };
 }
