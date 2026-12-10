@@ -30,73 +30,100 @@
   #dot i::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid currentColor; animation: ping 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
   @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
   #dot.off { opacity: 0; }
-  /* pages open as a frosted panel over the blurred stack; the reader is a lightbox of floating pages */
-  #sheet { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
-    padding: calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+  /* panels: a frosted backdrop under a square catalogue card; mono for indices, hairline rows */
+  #sheet { --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; --rule: rgba(0,0,0,.12); --paper: rgb(246,246,246);
+    position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    padding: calc(20px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
     background: rgba(222,227,234,.5); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
     opacity: 0; transition: opacity .3s ease; }
   #sheet.in { opacity: 1; }
   #sheet[hidden] { display: none; }
-  #sheet .col { position: relative; width: 100%; max-width: 400px; max-height: min(660px, calc(100dvh - 110px)); box-sizing: border-box;
-    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    padding: 22px 20px 18px; border-radius: 22px; background: rgba(255,255,255,.86);
-    font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(0,0,0,.84); -webkit-user-select: text; user-select: text;
-    transform: translateY(18px) scale(.98); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+  #sheet .col { position: relative; width: 100%; max-width: 420px; max-height: min(720px, calc(100dvh - 64px)); box-sizing: border-box;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: var(--paper);
+    font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(0,0,0,.86); -webkit-user-select: text; user-select: text;
+    transform: translateY(14px); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
   #sheet.in .col { transform: none; }
-  #sheet .col::-webkit-scrollbar, #sheet::-webkit-scrollbar, #sheet .grid::-webkit-scrollbar { display: none; }
-  #sheet h1 { font-size: 20px; font-weight: 400; line-height: 1.15; margin: 0 0 3px; }
-  #sheet h2 { font-size: 12px; font-weight: 400; color: rgba(0,0,0,.4); margin: 18px 0 4px; }
-  #sheet .tx { font-size: 16px; line-height: 1.38; margin: 0 0 16px; }
-  #sheet .meta, #sheet .quiet { color: rgba(0,0,0,.45); margin: 0 0 12px; }
-  #sheet button, #sheet a { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-  #sheet nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-top: 14px; }
-  #sheet nav > * { padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.05); }
-  #sheet nav > .go { background: rgba(0,0,0,.86); color: #fff; }
-  #sheet .bar { position: sticky; top: -22px; z-index: 1; margin: -22px -20px 4px; padding: 16px 16px 8px; background: rgba(255,255,255,.97); }
-  #sheet ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
-  #sheet li button { display: block; padding: 3px 0; color: rgba(0,0,0,.36); }
-  #sheet li button.on { color: rgba(0,0,0,.88); }
-  #sheet .field { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: inherit; background: rgba(0,0,0,.05); border: 0; border-radius: 12px;
-    padding: 10px 12px; margin: 0 0 8px; outline: none; -webkit-appearance: none; appearance: none; resize: none; }
-  #sheet .bar .field { margin: 0; }
-  #sheet .field::placeholder { color: rgba(0,0,0,.36); }
-  #sheet .grid { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 14px -20px 4px; padding: 0 20px; }
-  #sheet .th { flex: none; }
+  #sheet .col::-webkit-scrollbar, #sheet::-webkit-scrollbar, #sheet .strip::-webkit-scrollbar { display: none; }
+  #sheet button, #sheet a, #sheet label { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  #sheet .m { font-family: var(--mono); font-size: 11px; line-height: 1.45; color: rgba(0,0,0,.42); }
+  #sheet h1 { font-size: 13px; font-weight: 400; line-height: 1.3; margin: 0; }
+  #sheet .top { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+  #sheet .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 16px 13px; border-bottom: 1px solid var(--rule); }
+  #sheet .tx { font-size: 15px; line-height: 1.42; margin: 0; padding: 16px 16px 20px; border-bottom: 1px solid var(--rule); }
+  #sheet .row { display: grid; grid-template-columns: 50px 1fr; gap: 0 8px; width: 100%; box-sizing: border-box; padding: 13px 16px; border-bottom: 1px solid var(--rule); align-items: start; }
+  #sheet .row > .m:first-child { padding-top: 2px; }
+  #sheet [data-do]:active, #sheet .ix:hover { background: rgba(0,0,0,.035); }
+  #sheet .ix { display: flex; justify-content: space-between; align-items: baseline; width: 100%; box-sizing: border-box; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+  #sheet .ix:last-child { border-bottom: 0; }
+  #sheet ::placeholder { color: rgba(0,0,0,.32); }
+  #sheet input:not([hidden]), #sheet textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.4; color: rgba(0,0,0,.86);
+    background: none; border: 0; border-radius: 0; padding: 0; margin: 0; outline: none; -webkit-appearance: none; appearance: none; resize: none; }
+  #sheet [hidden] { display: none !important; }
+  /* classlist: years down the left like an index, names down the right */
+  #sheet .col:has(.search) { height: min(720px, calc(100dvh - 64px)); }
+  #sheet .search { border-bottom: 1px solid var(--rule); }
+  #sheet .search input { padding: 12px 16px; }
+  #sheet .yr { display: grid; grid-template-columns: 50px 1fr; gap: 0 8px; padding: 11px 16px 13px; border-bottom: 1px solid var(--rule); }
+  #sheet .yr > .m b { display: block; font-weight: 400; color: rgba(0,0,0,.86); }
+  #sheet .names button { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 3px 0; color: rgba(0,0,0,.34); }
+  #sheet .names button.on { color: rgba(0,0,0,.88); }
+  /* a person: looks in cells, then labelled rows, then the two actions */
+  #sheet .strip { display: flex; overflow-x: auto; border-bottom: 1px solid var(--rule); }
+  #sheet .cell { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; min-width: 128px; box-sizing: border-box; padding: 28px 16px 14px; border-right: 1px solid var(--rule); }
+  #sheet .cell:last-child { border-right: 0; }
+  #sheet .cell > .m { position: absolute; top: 9px; left: 16px; }
   #sheet .crop { display: block; overflow: hidden; }
   #sheet .crop img { display: block; max-width: none; filter: url(#cold); }
-  #sheet .grid { gap: 10px; align-items: flex-end; }
-  #sheet .prints .crop { border-radius: 4px; }
-  #sheet .note { display: block; width: 100%; margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.04); box-sizing: border-box; }
-  #sheet .note span { display: block; }
-  #sheet .note .k { color: rgba(0,0,0,.45); margin-bottom: 5px; }
-  #sheet .note .q { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
-  /* memory form: plain type on the card, the writing area open, details in a quiet strip below */
-  #sheet .mem h1 { font-size: 13px; line-height: 1.35; margin: 0; }
-  #sheet .mem .meta { margin: 2px 0 0; cursor: pointer; }
-  #sheet .mem input[hidden] { display: none; }
-  #sheet .mem input:not([hidden]), #sheet .mem textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: rgba(0,0,0,.86);
-    background: none; border: 0; border-radius: 0; padding: 0; margin: 0; outline: none; -webkit-appearance: none; appearance: none; resize: none; }
-  #sheet .mem ::placeholder { color: rgba(0,0,0,.3); }
-  #sheet .mem #who { margin-top: 18px; padding: 4px 0; }
-  #sheet .mem .write { font-size: 22px; line-height: 1.3; min-height: 210px; margin-top: 18px; overflow: hidden; }
-  #sheet .mfoot { margin: 22px -20px -18px; padding: 16px 20px 18px; background: rgba(0,0,0,.035); }
-  #sheet .mfoot input:not([type]), #sheet .mfoot input[type=email] { padding: 7px 0; }
-  #sheet .file { display: inline-block; margin: 0 0 8px; padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.06); cursor: pointer; color: rgba(0,0,0,.7); }
-  #sheet .chk { display: flex; gap: 9px; align-items: flex-start; margin: 10px 0 0; cursor: pointer; font-size: 12px; line-height: 1.35; color: rgba(0,0,0,.5); }
-  #sheet .chk i { flex: none; width: 13px; height: 13px; border-radius: 3px; background: rgba(0,0,0,.14); margin-top: 1px; }
-  #sheet .chk input:checked + i { background: rgba(0,0,0,.85); }
-  #sheet .send { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
-  #sheet .send .quiet { margin: 0; font-size: 12px; }
-  #sheet .btn { flex: none; padding: 9px 16px; border-radius: 999px; background: rgba(0,0,0,.86); color: #fff; }
-  #sheet .btn:disabled { background: rgba(0,0,0,.09); color: rgba(0,0,0,.35); cursor: default; }
-  #sheet #sug { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  #sheet #sug:empty { display: none; }
-  #sheet #sug button { padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.06); }
+  #sheet .q { display: block; font-size: 15px; line-height: 1.36; }
+  #sheet .d { display: block; margin-top: 6px; color: rgba(0,0,0,.6); }
+  #sheet .ref { display: block; margin-top: 9px; }
+  #sheet .prints { display: flex; flex-wrap: wrap; gap: 12px; }
+  #sheet .prints button { display: flex; flex-direction: column; gap: 5px; }
+  #sheet .acts { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); }
+  #sheet .btn { display: flex; align-items: center; justify-content: center; height: 50px; background: rgba(0,0,0,.88); color: #fff; font-size: 12px; text-align: center; }
+  #sheet .btn.alt { background: none; color: rgba(0,0,0,.86); }
+  #sheet .acts .btn:only-child { grid-column: 1 / -1; }
+  #sheet .btn:disabled { background: rgba(0,0,0,.08); color: rgba(0,0,0,.32); cursor: default; }
+  /* memory form: numbered rows, nothing boxed */
+  #sheet .mem .row { padding-top: 14px; padding-bottom: 14px; }
+  #sheet .mem .write { min-height: 128px; overflow: hidden; }
+  #sheet .pick { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.4; }
+  #sheet .pick .m { font-size: 11px; }
+  #sheet .sug button { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 9px 0 0; }
+  #sheet .sug:not(:empty) { margin-top: 4px; }
+  #sheet .file { display: flex; gap: 8px; align-items: baseline; font-size: 16px; line-height: 1.4; color: rgba(0,0,0,.86); }
+  #sheet .files .m { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  #sheet .files .m span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #sheet .chk { cursor: pointer; font-size: 12px; line-height: 1.4; color: rgba(0,0,0,.55); }
+  #sheet .chk .box { color: rgba(0,0,0,.86); padding-top: 0 !important; }
+  #sheet .send { padding: 16px; }
+  #sheet .send .btn { width: 100%; }
+  #sheet .msg { margin: 9px 0 0; }
+  #sheet .msg:empty { display: none; }
+  /* the reader: one long card over the blur, a bar with the count, entries or scanned pages below */
   #sheet.reader { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0; }
-  #sheet.reader .col { max-width: 640px; max-height: none; overflow: visible; margin: 0 auto; border-radius: 0; background: none;
-    padding: calc(64px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom)); }
-  #sheet .pages { display: flex; flex-direction: column; gap: 14px; }
-  #sheet .pages img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  #sheet.reader .col { width: auto; max-width: 640px; max-height: none; overflow: visible; margin: calc(56px + env(safe-area-inset-top)) 12px calc(56px + env(safe-area-inset-bottom)); }
+  @media (min-width: 664px) { #sheet.reader .col { margin-left: auto; margin-right: auto; } }
+  #sheet .rbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; padding: 15px 16px 13px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  #sheet .rbar .m b { font-weight: 400; color: rgba(0,0,0,.86); }
+  #sheet .en { padding: 13px 16px 24px; border-bottom: 1px solid var(--rule); scroll-margin-top: 46px; }
+  #sheet .en:last-child { border-bottom: 0; }
+  #sheet .eh { display: flex; justify-content: space-between; }
+  #sheet .eq { font-size: 17px; line-height: 1.4; margin: 16px 0 0; }
+  #sheet .pull .eq { font-size: 21px; line-height: 1.32; margin: 22px 0 0; }
+  #sheet .by { margin: 9px 0 0; color: rgba(0,0,0,.55); }
+  #sheet .pull .by { margin-bottom: 8px; }
+  #sheet .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  #sheet .ph { display: grid; gap: 14px; margin-top: 18px; }
+  #sheet .ph.pair { grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  @media (min-width: 560px) { #sheet .ph.two { grid-template-columns: 1fr 1fr; align-items: end; } }
+  #sheet .ph figure { margin: 0; }
+  #sheet .ph img { display: block; width: 100%; height: auto; }
+  #sheet .ph figcaption, #sheet .cr { margin: 8px 0 0; color: rgba(0,0,0,.55); }
+  #sheet .pages { display: flex; flex-direction: column; gap: 24px; padding: 14px 16px 24px; }
+  #sheet .pg { margin: 0; scroll-margin-top: 46px; }
+  #sheet .pg > .m { display: block; margin-bottom: 6px; }
+  #sheet .pages img { display: block; width: 100%; height: auto; }
   /* the sketch scans came out of the scanner upside down */
   #sheet .pages.flip img { transform: rotate(180deg); }
 </style>
@@ -489,7 +516,8 @@ function jump(i){
   S.slots.unshift({ L: layerOf.get(i), i, t0: now, sup: 0, dur: 380 });
   S.slots.length = Math.min(S.slots.length, 6); credit();
 }
-const UI = sheets({ manifest, content, jump, box: i => stats[i] && stats[i].box, onOpen: () => { S.sheet = true; S.hold = false; S.drawn = false; }, onClose: () => { S.sheet = false; } });
+// send stays null until submissions have somewhere to go; then it takes the FormData and resolves on success
+const UI = sheets({ manifest, content, jump, send: null, box: i => stats[i] && stats[i].box, onOpen: () => { S.sheet = true; S.hold = false; S.drawn = false; }, onClose: () => { S.sheet = false; } });
 document.getElementById('title').onclick = () => UI.openAbout();
 document.getElementById('submit').onclick = () => UI.openMemory();
 label.onclick = () => openFor(layerAt(S.k));

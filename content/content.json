@@ -107,7 +107,143 @@
    "title": "Collective memory",
    "pages": 10,
    "w": 2000,
-   "h": 1125
+   "h": 1125,
+   "entries": [
+    {
+     "quote": "‘The students were the sense of occasion, the music, the performance, you know, and the thing about the research show is not really about clothes. It's about creative expression, on the body, it's about collaboration, it's about the first year is really defining who they are’.",
+     "by": "Hywel Davies"
+    },
+    {
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/02-1.jpg",
+       "w": 940,
+       "h": 1098,
+       "credit": "Photographed by Fawn Kongsiri, 2021"
+      },
+      {
+       "src": "pub/collective-memory/photos/02-2.jpg",
+       "w": 888,
+       "h": 1037,
+       "credit": "Photographed by Fawn Kongsiri, 2021"
+      }
+     ]
+    },
+    {
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/03-1.jpg",
+       "w": 1244,
+       "h": 1342
+      },
+      {
+       "src": "pub/collective-memory/photos/03-2.jpg",
+       "w": 1155,
+       "h": 1326
+      }
+     ],
+     "credit": "Photographed by Fawn Kongsiri, 2021"
+    },
+    {
+     "year": "2021",
+     "quote": "‘mutual disorganisation across all disciplines was very much ongoing behind the scenes. Fights, disagreements, nasty words, all of which were very insignificant looking back but in the moment it certainly felt like the end of the world.’",
+     "by": "Fawn Kongsiri",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/04-1.jpg",
+       "w": 1155,
+       "h": 1317
+      }
+     ],
+     "credit": "Photographed by Fawn Kongsiri, 2021"
+    },
+    {
+     "year": "2019",
+     "quote": "‘The backstage area for the show was set up in our Womenswear studios. I remember dressing the models in the very corner of the room, which eventually turned into a little photoshoot space’.",
+     "by": "Mariia Ershova",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/05-1.jpg",
+       "w": 601,
+       "h": 398
+      }
+     ],
+     "credit": "Designed by Mariia Ershova, Photographed by Mariia Ershova, 2019"
+    },
+    {
+     "quote": "So the FCP students actually made a garment for for the what was then called the reset show. So it kind of changed a few years later when it became just Ba fashion the Garments and then FCP organised the show.",
+     "by": "Hywel Davies"
+    },
+    {
+     "year": "2022",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/07-1.jpg",
+       "w": 398,
+       "h": 601
+      },
+      {
+       "src": "pub/collective-memory/photos/07-2.jpg",
+       "w": 398,
+       "h": 601
+      }
+     ],
+     "credit": "Photographed and designed by Mariia Ershova, 2022"
+    },
+    {
+     "year": "2022",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/08-1.jpg",
+       "w": 451,
+       "h": 601
+      },
+      {
+       "src": "pub/collective-memory/photos/08-2.jpg",
+       "w": 451,
+       "h": 601
+      }
+     ],
+     "credit": "Designed by Benita Guo, Photographed by Benita Guo, 2022"
+    },
+    {
+     "year": "2019 + 2021",
+     "quote": "‘We were all exhausted haha! It was our first big project, so everyone was working really hard. We often stayed up late and pulled all-nighters.’",
+     "by": "Hong Ji Yan",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/09-1.jpg",
+       "w": 278,
+       "h": 370,
+       "credit": "Designed and Photographed by Margareta, 2019"
+      },
+      {
+       "src": "pub/collective-memory/photos/09-2.jpg",
+       "w": 451,
+       "h": 601,
+       "credit": "Designed by Juliette Manju, Photographed by Juliette Manju, 2021"
+      }
+     ]
+    },
+    {
+     "year": "2021",
+     "quote": "‘It was the first time I’d ever felt a room actually buzz with so much energy and adrenaline. People love to use the verb buzz but it was as if those concrete walls were genuinely vibrating off of everyone’s excitement.’",
+     "by": "Fawn Kongsiri",
+     "photos": [
+      {
+       "src": "pub/collective-memory/photos/10-1.jpg",
+       "w": 1047,
+       "h": 1400
+      },
+      {
+       "src": "pub/collective-memory/photos/10-2.jpg",
+       "w": 1052,
+       "h": 1400
+      }
+     ],
+     "credit": "Photographed by Fawn Kongsiri, 2021"
+    }
+   ]
   },
   "sensory-archive": {
    "title": "The sensory archive",

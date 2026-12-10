@@ -1,10 +1,12 @@
-// The archive's pages as frosted sheets over the paused stack: about, classlist, a person, a memory, a publication.
+// The archive's pages as panels over the paused stack: about, classlist, a person, a memory, a publication.
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const key = n => String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const pad = n => String(n).padStart(2, '0');
+const size = b => b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`;
 
-export function sheets({ manifest, content, jump, box, onOpen, onClose }){
+export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
   const el = document.getElementById('sheet'), col = el.querySelector('.col');
-  const looks = manifest.looks, alias = content.alias || {};
+  const looks = manifest.looks, alias = content.alias || {}, P = content.pubs;
   const pk = n => key(alias[n] || n);
   // everyone the archive knows: class lists, looks, photographers, diarists
   const people = new Map();
@@ -23,12 +25,17 @@ export function sheets({ manifest, content, jump, box, onOpen, onClose }){
     }
   });
   content.scent.forEach(s => person(s.by, s.year).scent.push(s));
-  const rich = p => p.looks.length || p.prints.length || p.scent.length || p.quotes.length;
+  const count = p => p.looks.length + p.prints.length + p.scent.length + p.quotes.length;
+  const years = p => [...p.years].sort((a, b) => a - b).join(', ');
+  const byYear = () => {
+    const m = new Map();
+    for (const [k, p] of people) for (const y of p.years) { if (!m.has(y)) m.set(y, []); m.get(y).push([k, p]); }
+    return [...m].sort((a, b) => a[0] - b[0]).map(([y, l]) => [y, l.sort((a, b) => a[1].name.localeCompare(b[1].name))]);
+  };
 
-  let open = false;
-  let hideTimer = 0;
+  let open = false, hideTimer = 0, io = null;
   function show(html, cls = ''){
-    clearTimeout(hideTimer);
+    clearTimeout(hideTimer); io?.disconnect(); io = null;
     const was = open && !el.hidden;
     col.innerHTML = html; el.classList.toggle('reader', cls === 'reader'); el.scrollTop = 0; col.scrollTop = 0;
     if (was) col.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -42,7 +49,7 @@ export function sheets({ manifest, content, jump, box, onOpen, onClose }){
     hideTimer = setTimeout(() => { el.hidden = true; col.innerHTML = ''; }, 320);
   }
   // empty space closes; anything with content in it stays
-  el.addEventListener('click', e => { if (e.target === el || e.target === col || e.target.classList.contains('pages')) close(); });
+  el.addEventListener('click', e => { if (e.target === el || e.target === col) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && open) close(); });
   col.addEventListener('click', e => {
     const t = e.target.closest('[data-do]'); if (!t) return;
@@ -56,90 +63,125 @@ export function sheets({ manifest, content, jump, box, onOpen, onClose }){
 
   // a thumbnail cropped to the figure (or print) inside its tall frame
   const crop = (i, h) => {
-    const src = `looks/${String(i).padStart(2, '0')}.webp`, b = box(i);
+    const src = `looks/${pad(i)}.webp`, b = box(i);
     if (!b) return `<img src="${src}" style="height:${h}px" alt="">`;
     const p = 0.015, x0 = Math.max(0, b[0] - p), y0 = Math.max(0, b[1] - p), x1 = Math.min(1, b[2] + p), y1 = Math.min(1, b[3] + p);
     const ih = h / (y1 - y0), iw = ih * 720 / 1296;
     return `<span class="crop" style="width:${Math.round(iw * (x1 - x0))}px;height:${h}px"><img src="${src}" alt="" style="width:${iw}px;height:${ih}px;margin-left:${-x0 * iw}px;margin-top:${-y0 * ih}px"></span>`;
   };
-  const thumb = i => `<button class="th" data-do="jump|${i}">${crop(i, 170)}</button>`;
-  const page = (pub, n) => `pub/${pub}/${String(n).padStart(2, '0')}.jpg`;
+  const title = id => esc(P[id].title.toUpperCase());
+  const ref = (id, n, extra) => `<span class="m ref">${title(id)}${extra ? `, ${esc(extra)}` : ''} → P. ${pad(n)}</span>`;
+  const head = (h, right = '') => `<div class="top"><div class="hd"><h1>${h}</h1>${right ? `<span class="m">${right}</span>` : ''}</div></div>`;
 
   function openAbout(){
-    const P = content.pubs;
-    show(`<p class="tx">${esc(content.about)}</p>
-      <nav>${Object.keys(P).map(id => `<button data-do="read|${id}|1">${esc(P[id].title.toLowerCase())}</button>`).join('')}
-      <button data-do="classlist">classlist</button><button data-do="memory">memory submission</button></nav>`);
+    const names = byYear().reduce((s, [, l]) => s + l.length, 0);
+    show(`${head('ABOUT')}<p class="tx">${esc(content.about)}</p>
+      <nav>${Object.keys(P).map(id => `<button class="ix" data-do="read|${id}|1"><span>${title(id)}</span><span class="m">${P[id].pages} PAGES</span></button>`).join('')}
+      <button class="ix" data-do="classlist"><span>CLASSLIST</span><span class="m">${names} NAMES</span></button>
+      <button class="ix" data-do="memory"><span>SUBMIT A MEMORY</span><span class="m">[+]</span></button></nav>`);
   }
 
   function openClasslist(){
-    const byYear = new Map();
-    for (const [k, p] of people) for (const y of p.years) { if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push([k, p]); }
-    const years = [...byYear.keys()].sort((a, b) => a - b);
-    show(`<div class="bar"><input id="q" class="field" placeholder="search a name" autocomplete="off" spellcheck="false"></div>
-      ${years.map(y => `<section data-y="${y}"><h2>${y}</h2><ul>${byYear.get(y).sort((a, b) => a[1].name.localeCompare(b[1].name))
-        .map(([k, p]) => `<li data-k="${k}"><button data-do="person|${k}" class="${rich(p) ? 'on' : ''}">${esc(p.name)}</button></li>`).join('')}</ul></section>`).join('')}`);
+    const Y = byYear();
+    show(`${head('CLASSLIST', Y.reduce((s, [, l]) => s + l.length, 0))}`
+      .replace('</div></div>', '</div><div class="search"><input id="q" placeholder="search a name" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div></div>')
+      + Y.map(([y, l]) => `<section class="yr"><span class="m"><b>${y}</b>${l.length}</span><div class="names">${l.map(([k, p]) =>
+        `<button data-k="${k}" data-do="person|${k}"${count(p) ? ' class="on"' : ''}><span>${esc(p.name)}</span>${count(p) ? `<span class="m">${count(p)}</span>` : ''}</button>`).join('')}</div></section>`).join(''));
     const q = col.querySelector('#q');
     q.oninput = () => {
       const s = key(q.value);
-      col.querySelectorAll('li').forEach(li => { li.hidden = !!s && !li.dataset.k.includes(s); });
-      col.querySelectorAll('section').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('li')].some(li => !li.hidden); });
+      col.querySelectorAll('.names button').forEach(b => { b.hidden = !!s && !b.dataset.k.includes(s); });
+      col.querySelectorAll('.yr').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('.names button')].some(b => !b.hidden); });
     };
   }
 
   function openPerson(k){
     const p = people.get(k); if (!p) return;
-    const yrs = [...p.years].sort();
-    const l0 = p.looks.map(i => looks[i]).find(l => l.post);
-    show(`<h1>${esc(p.name)}</h1>${yrs.length ? `<p class="meta">white show ${yrs.join(', ')}</p>` : ''}
-      ${p.looks.length ? `<div class="grid">${p.looks.map(thumb).join('')}</div>` : ''}
-      ${p.prints.length ? `<div class="grid prints">${p.prints.map(i => `<button class="th" data-do="read|collective-memory|${looks[i].page}">${crop(i, 120)}</button>`).join('')}</div>` : ''}
-      ${p.scent.map(s => `<button class="note" data-do="read|sensory-archive|${s.page}"><span class="k">${esc(content.pubs['sensory-archive'].title)}, ${esc(s.show)}</span>
-        <span class="q">‘${esc(s.note).replace(/\n/g, '<br>')}’</span><span>${esc(s.desc)}</span></button>`).join('')}
-      ${p.quotes.map(i => `<button class="note" data-do="read|collective-memory|${looks[i].page}"><span class="k">${esc(content.pubs['collective-memory'].title)}</span>
-        <span class="q">‘${esc(looks[i].quote)}’</span></button>`).join('')}
-      <nav><button class="go" data-do="memory|${k}">contribute a memory</button>${l0 ? `<a href="${esc(l0.post)}" target="_blank" rel="noopener">instagram</a>` : ''}</nav>`);
+    const post = p.looks.map(i => looks[i]).find(l => l.post)?.post;
+    const rows = [
+      ...p.scent.map(s => `<div class="row" role="button" tabindex="0" data-do="read|sensory-archive|${s.page}"><span class="m">SCENT</span>
+        <span><span class="q">‘${esc(s.note).replace(/\n/g, '<br>')}’</span><span class="d">${esc(s.desc)}</span>${ref('sensory-archive', s.page, s.show)}</span></div>`),
+      ...p.quotes.map(i => `<div class="row" role="button" tabindex="0" data-do="read|collective-memory|${looks[i].page}"><span class="m">QUOTE</span>
+        <span><span class="q">‘${esc(looks[i].quote)}’</span>${ref('collective-memory', looks[i].page)}</span></div>`),
+      p.prints.length ? `<div class="row"><span class="m">PRINTS</span><span class="prints">${p.prints.map(i =>
+        `<button data-do="read|collective-memory|${looks[i].page}">${crop(i, 92)}<span class="m">→ P. ${pad(looks[i].page)}</span></button>`).join('')}</span></div>` : ''];
+    show(`${head(esc(p.name.toUpperCase()), years(p))}
+      ${p.looks.length ? `<div class="strip">${p.looks.map((i, j) => `<button class="cell" data-do="jump|${i}"><span class="m">${pad(j + 1)}</span>${crop(i, 168)}</button>`).join('')}</div>` : ''}
+      ${rows.join('')}
+      <div class="acts"><button class="btn" data-do="memory|${k}">SUBMIT A MEMORY</button>${post ? `<a class="btn alt" href="${esc(post)}" target="_blank" rel="noopener">INSTAGRAM ↗&#xFE0E;</a>` : ''}</div>`);
   }
 
   function openMemory(k){
-    const p = k && people.get(k), yrs = p ? [...p.years].sort().join(', ') : '';
-    show(`<form id="sf" class="mem"><h1>SUBMIT A MEMORY</h1>
-      <p class="meta"${p ? '' : ' hidden'}>${p ? `for ${esc(p.name)}${yrs ? `, white show ${yrs}` : ''}` : ''}</p>
-      ${p ? '' : `<input id="who" placeholder="whose folder? start typing a name" autocomplete="off" spellcheck="false"><div id="sug"></div>`}
-      <textarea class="write" rows="6" placeholder="a memory"></textarea>
-      <div class="mfoot">
-        <label class="file"><input type="file" multiple accept="image/*,video/*" hidden><span>add photos or video</span></label>
-        <input placeholder="your name (optional)" autocomplete="name">
-        <input type="email" placeholder="email (optional, never shown)" autocomplete="email">
-        <label class="chk"><input type="checkbox" hidden><i></i><span>I have the right to share this, and agree it can be published after review.</span></label>
-        <div class="send"><p class="quiet">submissions are not open yet</p><button class="btn" disabled>send memory</button></div>
-      </div></form>`);
-    // the writing area grows with what's written instead of scrolling inside itself
-    const ta = col.querySelector('.write');
-    ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
-    const who = col.querySelector('#who');
-    if (who) who.oninput = () => {
-      const s = key(who.value);
-      col.querySelector('#sug').innerHTML = s.length < 2 ? '' : [...people].filter(([kk]) => kk.includes(s)).slice(0, 6)
-        .map(([kk, pp]) => `<button type="button" data-pick="${kk}">${esc(pp.name)}</button>`).join('');
+    show(`<form id="sf" class="mem" novalidate>${head('SUBMIT A MEMORY')}
+      <div class="row"><span class="m">01</span><div><input id="who" placeholder="whose folder? start typing a name" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="pick" role="button" tabindex="0" hidden></div><div class="sug"></div></div></div>
+      <div class="row"><span class="m">02</span><textarea class="write" name="text" rows="5" placeholder="a memory"></textarea></div>
+      <div class="row"><span class="m">03</span><div><label class="file"><input type="file" name="files" multiple accept="image/*,video/*" hidden><span class="m">[+]</span><span>add photos or video</span></label><div class="files"></div></div></div>
+      <div class="row"><span class="m">04</span><input name="contributor" placeholder="your name (optional)" autocomplete="name"></div>
+      <div class="row"><span class="m">05</span><input type="email" name="email" placeholder="email (optional, never shown)" autocomplete="email"></div>
+      <label class="row chk"><span class="m box">[ ]</span><span><input type="checkbox" name="ok" hidden>I have the right to share this, and agree it can be published after review.</span></label>
+      <div class="send"><button class="btn" disabled>SEND MEMORY</button><p class="m msg">${send ? '' : 'submissions are not open yet'}</p></div></form>`);
+    const f = col.querySelector('#sf'), who = f.querySelector('#who'), pick = f.querySelector('.pick'), sug = f.querySelector('.sug');
+    const ta = f.querySelector('.write'), file = f.querySelector('input[type=file]'), ok = f.querySelector('input[type=checkbox]');
+    const btn = f.querySelector('.btn'), msg = f.querySelector('.msg');
+    let chosen = null;
+    const ready = () => { btn.disabled = !send || !ok.checked; };
+    const choose = kk => {
+      chosen = kk; sug.innerHTML = '';
+      const p = kk && people.get(kk);
+      who.hidden = !!p; pick.hidden = !p;
+      pick.innerHTML = p ? `<span>${esc(p.name)}</span><span class="m">${years(p)} [×]</span>` : '';
+      if (!p){ who.value = ''; who.focus(); }
     };
-    // picking a name keeps whatever was already typed
-    col.querySelector('#sug')?.addEventListener('click', e => {
-      const b = e.target.closest('[data-pick]'); if (!b) return;
-      who.value = people.get(b.dataset.pick).name; who.dataset.k = b.dataset.pick; col.querySelector('#sug').innerHTML = '';
-      const pp = people.get(b.dataset.pick), y = [...pp.years].sort().join(', ');
-      const m = col.querySelector('.meta'); m.textContent = `for ${pp.name}${y ? `, white show ${y}` : ''}`; m.hidden = false; who.hidden = true;
-      m.onclick = () => { m.hidden = true; who.hidden = false; who.value = ''; delete who.dataset.k; who.focus(); };
-    });
-    const f = col.querySelector('input[type=file]');
-    f.onchange = () => { f.nextElementSibling.textContent = f.files.length ? `${f.files.length} file${f.files.length > 1 ? 's' : ''}` : 'add photos or video'; };
-    col.querySelector('#sf').onsubmit = e => e.preventDefault();
+    if (k && people.has(k)) choose(k);
+    who.oninput = () => {
+      const s = key(who.value);
+      sug.innerHTML = s.length < 2 ? '' : [...people].filter(([kk]) => kk.includes(s)).slice(0, 6)
+        .map(([kk, p]) => `<button type="button" data-pick="${kk}"><span>${esc(p.name)}</span><span class="m">${years(p)}</span></button>`).join('');
+    };
+    sug.onclick = e => { const b = e.target.closest('[data-pick]'); if (b) choose(b.dataset.pick); };
+    pick.onclick = () => choose(null);
+    // the writing area grows with what's written instead of scrolling inside itself
+    ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    file.onchange = () => {
+      f.querySelector('.files').innerHTML = [...file.files].map(x => `<span class="m"><span>${esc(x.name)}</span><span>${size(x.size)}</span></span>`).join('');
+    };
+    ok.onchange = () => { f.querySelector('.box').textContent = ok.checked ? '[●]' : '[ ]'; ready(); };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!send) return;
+      if (!ta.value.trim() && !file.files.length) return msg.textContent = 'add a memory or a file';
+      if (!chosen) return msg.textContent = 'choose a name from the list';
+      const fd = new FormData(f); fd.set('person', chosen); fd.set('name', people.get(chosen).name);
+      btn.disabled = true; msg.textContent = '';
+      try {
+        await send(fd);
+        show(`${head('SUBMIT A MEMORY')}<p class="tx">received. it will appear once reviewed.</p>`);
+      } catch { msg.textContent = 'could not send. try again.'; ready(); }
+    };
   }
 
+  // names the archive knows become links to their person panel
+  const named = [...people.values()].sort((a, b) => b.name.length - a.name.length);
+  const link = t => {
+    let h = esc(t);
+    for (const p of named) if (t.includes(p.name)) h = h.split(esc(p.name)).join(`<button class="nm" data-do="person|${pk(p.name)}">${esc(p.name)}</button>`);
+    return h;
+  };
+  const photo = p => `<figure><img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="" loading="lazy">${p.credit ? `<figcaption class="m">${link(p.credit)}</figcaption>` : ''}</figure>`;
+  const entry = (e, j) => `<section class="en${e.photos ? '' : ' pull'}" id="pg${j + 1}"><div class="eh m"><span>${pad(j + 1)}</span><span>${esc(e.year || '')}</span></div>
+    ${e.quote ? `<p class="eq">${esc(e.quote)}</p><p class="by">– ${link(e.by)}</p>` : ''}
+    ${e.photos ? `<div class="ph${e.photos.length < 2 ? '' : e.photos.every(p => p.w < 700) ? ' pair' : ' two'}">${e.photos.map(photo).join('')}</div>${e.credit ? `<p class="m cr">${link(e.credit)}</p>` : ''}` : ''}</section>`;
+
   function openReader(pub, n = 1){
-    const P = content.pubs[pub];
+    const R = P[pub], E = R.entries, total = E ? E.length : R.pages;
     // every page reserves its size, so opening at a page lands there before the images arrive
-    show(`<div class="pages${pub === 'sketch-archive' ? ' flip' : ''}">${Array.from({ length: P.pages }, (_, j) => `<img id="pg${j + 1}" src="${page(pub, j + 1)}" width="${P.w}" height="${P.h}" alt="${esc(P.title)}, page ${j + 1}" ${Math.abs(j + 1 - n) > 1 ? 'loading="lazy"' : ''}>`).join('')}</div>`, 'reader');
+    const scans = () => `<div class="pages${pub === 'sketch-archive' ? ' flip' : ''}">${Array.from({ length: R.pages }, (_, j) => `<figure class="pg" id="pg${j + 1}"><span class="m">P. ${pad(j + 1)}</span>
+      <img src="pub/${pub}/${pad(j + 1)}.jpg" width="${R.w}" height="${R.h}" alt="${esc(R.title)}, page ${j + 1}" ${Math.abs(j + 1 - n) > 1 ? 'loading="lazy"' : ''}></figure>`).join('')}</div>`;
+    show(`<div class="rbar"><h1>${title(pub)}</h1><span class="m"><b class="pn">${pad(n)}</b> / ${pad(total)}</span></div>${E ? E.map(entry).join('') : scans()}`, 'reader');
+    const pn = col.querySelector('.pn');
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pn.textContent = pad(+e.target.id.slice(2)); }), { root: el, rootMargin: '-25% 0px -74% 0px' });
+    col.querySelectorAll('[id^=pg]').forEach(g => io.observe(g));
     if (n > 1) requestAnimationFrame(() => col.querySelector(`#pg${n}`).scrollIntoView({ block: 'start' }));
   }
 
