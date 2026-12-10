@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>White Show Archive</title>
+<title>Reset Show Archive</title>
 <meta name="claude:search" content="Photographs of white fashion looks from the archive, one at a time on white, high contrast with fine grain, their outlines speckling out. Each photo sits in depth and sways slightly as you move. Pressing lifts specks of the photo off the surface toward you, drifting outward around your finger, and letting go settles them back. Thin tracking boxes of varied sizes carry real data about the look, with two hairlines crossing at the pointer. Holding flashes through the archive faster and faster; the designer and year stay in the corner.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -26,9 +26,7 @@
   /* the press-and-hold hint; inverts against whatever is behind it */
   #dot { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px;
     color: #fff; mix-blend-mode: difference; pointer-events: none; white-space: nowrap; font: 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; transition: opacity .35s; }
-  #dot i { position: relative; display: block; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; }
-  #dot i::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid currentColor; animation: ping 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
-  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+  #dot i { display: block; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; }
   #dot.off { opacity: 0; }
   /* panels: a frosted backdrop under a square catalogue card; mono for indices, hairline rows */
   #sheet { --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; --rule: rgba(0,0,0,.12); --paper: rgb(246,246,246);
@@ -114,11 +112,25 @@
   #sheet .rbar .m b { font-weight: 400; color: rgba(0,0,0,.86); }
   #sheet .en { padding: 13px 16px 24px; border-bottom: 1px solid var(--rule); scroll-margin-top: 46px; }
   #sheet .en:last-child { border-bottom: 0; }
-  #sheet .eh { display: flex; justify-content: space-between; }
+  #sheet .eh { display: flex; justify-content: space-between; gap: 24px; }
+  #sheet .eh span:last-child { text-align: right; }
   #sheet .eq { font-size: 17px; line-height: 1.4; margin: 16px 0 0; }
   #sheet .pull .eq { font-size: 21px; line-height: 1.32; margin: 22px 0 0; }
   #sheet .by { margin: 9px 0 0; color: rgba(0,0,0,.55); }
   #sheet .pull .by { margin-bottom: 8px; }
+  #sheet .ri { color: rgba(0,0,0,.6); }
+  #sheet .dy p { font-size: 15px; line-height: 1.5; margin: 12px 0 0; }
+  #sheet .dy p:first-child { margin-top: 16px; }
+  #sheet .dy .by { font-size: inherit; margin-top: 12px; }
+  #sheet .pf { margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--rule); }
+  #sheet .pull .pf { margin-top: 0; padding-top: 0; border-top: 0; }
+  #sheet .pf > .m { margin: 0; }
+  #sheet .pull .pf > .m { margin-top: 18px; }
+  #sheet .sa.pull .eq { font-size: 19px; line-height: 1.36; margin-top: 12px; }
+  #sheet .sa.pull .eq + .eq { margin-top: 12px; }
+  #sheet .pf .eq + .eq { margin-top: 10px; }
+  #sheet .nt { font-size: 15px; line-height: 1.42; margin: 12px 0 0; }
+  #sheet .pf .by + .nt { margin-top: 16px; }
   #sheet .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
   #sheet .ph { display: grid; gap: 14px; margin-top: 18px; }
   #sheet .ph.pair { grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
@@ -137,7 +149,7 @@
 <body>
 <canvas id="c"></canvas>
 <canvas id="hud"></canvas>
-<button id="title">THE WHITE SHOW ARCHIVE</button>
+<button id="title">THE RESET SHOW ARCHIVE</button>
 <button id="submit">SUBMIT A MEMORY</button>
 <button id="label"><span class="name"></span><span class="year"></span></button>
 <img id="black" src="pub/sketch-archive/02.jpg" alt="">

@@ -1,5 +1,5 @@
 {
- "about": "The White Show Archive is a living, collective archive of the people, objects and memories of the Central Saint Martins White Show. It grows through the contributions of the people who made it.",
+ "about": "The Reset Show Archive is a living, collective archive of the people, objects and memories of the Central Saint Martins Reset Show. It grows through the contributions of the people who made it.",
  "alias": {
   "Alifia Hamid": "Alfia Hamid",
   "Antonia Femia": "Antonio Femia"
@@ -25,7 +25,7 @@
    "show": "OPUS 19",
    "year": 2019,
    "by": "Juliette Manju",
-   "page": 2,
+   "page": 3,
    "note": "A little of bit of plastic smell, a little bit of sweat",
    "desc": "A clammy residue displaying distilled exhaustion paired with the artificial sterile atmosphere of which was present globally at the time."
   },
@@ -33,7 +33,7 @@
    "show": "LIMINAL SPACE",
    "year": 2020,
    "by": "Alfia Hamid",
-   "page": 3,
+   "page": 4,
    "note": "Scent: hand sanitiser\nMain note: lotus flower",
    "desc": "A sterile, enduring scent combining nature and artifice equally."
   },
@@ -41,7 +41,7 @@
    "show": "LIMINAL SPACE",
    "year": 2020,
    "by": "Hong Ji Yan",
-   "page": 4,
+   "page": 5,
    "note": "The smell of calico reminds me of the studios at CSM. A combination of musk, spice, metal, sweat, tears and sunshine.",
    "desc": "A scent which envelops you like folding metres of fabric, the struggle and the joy."
   },
@@ -49,7 +49,7 @@
    "show": "THE LIGHT SHOW",
    "year": 2021,
    "by": "Lucas Lidy",
-   "page": 4,
+   "page": 6,
    "note": "The scent of warm calico under the iron.",
    "desc": "A crisp distinct scent both sacred and grounding, not worn, but pressed and resilient."
   },
@@ -57,7 +57,7 @@
    "show": "THE LIGHT SHOW",
    "year": 2021,
    "by": "Antonio Femia",
-   "page": 5,
+   "page": 7,
    "note": "The scent of calico: Cotton, Savon de Marseille, Sewing machine oil a bit of iron",
    "desc": "Fresh natural ingredients tainted with mechanical residue."
   },
@@ -65,7 +65,7 @@
    "show": "THE LIGHT SHOW",
    "year": 2021,
    "by": "Alona Nelly Cohen",
-   "page": 6,
+   "page": 8,
    "note": "so my entire house smelled like beeswax and I liked it",
    "desc": "Stiffened cotton with a golden, amber undertone."
   },
@@ -73,7 +73,7 @@
    "show": "2021/2022",
    "year": 2022,
    "by": "Benita Guo",
-   "page": 7,
+   "page": 9,
    "note": "The slightly burnt smell of laser cutting.",
    "desc": "Buttery and biscuity notes mixed a metallic and dusty undertone from the machinery."
   },
@@ -81,7 +81,7 @@
    "show": "READY, SET",
    "year": 2023,
    "by": "Jake Evans",
-   "page": 8,
+   "page": 10,
    "note": "Red bull, my cherry ice vape, and chlorine from the fountains",
    "desc": "A sweet, fruity and energetic scent."
   },
@@ -89,7 +89,7 @@
    "show": "RUNWILD",
    "year": 2024,
    "by": "Samira Kohler",
-   "page": 9,
+   "page": 12,
    "note": "Art supplies, paint, ripped muslin, fresh food, yet it always smells somewhat clean",
    "desc": "Fresh petals, a clean chaos."
   },
@@ -97,7 +97,7 @@
    "show": "THE HOUSE",
    "year": 2025,
    "by": "Yasmin Hamelberg Gonçalves",
-   "page": 9,
+   "page": 11,
    "note": "top note tobacco because that’s the first thing you smell when you enter the building.",
    "desc": "An intimate scent based around jasmine with a lingering scent of tobacco."
   }
@@ -247,9 +247,219 @@
   },
   "sensory-archive": {
    "title": "The sensory archive",
-   "pages": 9,
+   "pages": 12,
    "w": 1405,
-   "h": 1988
+   "h": 1988,
+   "intro": "Curated by Nancy Hartley-Blake from conducting interviews with reset show alumni. Memories take the form of retrospective scent diaries to convey the multi-sensory nature of memories. Immerse into the heritage of the reset show and use the fragrance notes to evoke a sweet sense of nostalgia.",
+   "entries": [
+    {
+     "head": "OPUS 19 02.12.19",
+     "diary": [
+      "Dear Diary,",
+      "Today I took part in the White Show as a first-year Womenswear student. We were the first and, so far, the only year to present the show twice. The first presentation took place during the British Fashion Awards. I think that was the most memorable part of the experience, as a first-year student, having the opportunity to present our work to so many professionals from the fashion industry was incredibly exciting. My model, Milla, came backstage after the show and told me, “Oh, Zandra Rhodes was filming me as I walked!”",
+      "Reflections:",
+      "A few students created looks that were directly inspired by the environmental crisis. For me, it was important to incorporate elements of my own cultural heritage into the project, which is where the idea for my glove came from. My entire look was inspired by the traditions of the Mansi people, an indigenous community from the Far North of Russia. The main source of inspiration was one of their folk tales, The Creation of the World, in which trees are one of the central symbols. So, the embroidery was done by recreating the silhouettes of trees. The small claw-like detail on the thumb references traditional Mansi gloves used when hunting reindeer. Reindeer herding has historically been one of the main occupations in the region, so I wanted to incorporate this reference into the design."
+     ],
+     "by": "Mariia Ershova",
+     "show": "OPUS 19",
+     "quotes": [
+      "‘The Womenswear studios have a very distinctive dry scent because of the glass ceiling. I find it difficult to describe, but I would recognise it in a second. This mixed with coffee for sure is the scent I associate with the project’"
+     ],
+     "cite": "Mariia Ershova, Fashion Design Womenswear 2019 Show",
+     "notes": [
+      "A striking main note of distant familiarity paired with a lingering essence of warm toasted coffee beans, present until sleep loosens its grip.",
+      "Best worn in the crisp winter air as the scent provides warmth by evoking nostalgia."
+     ],
+     "person": "Mariia Ershova"
+    },
+    {
+     "show": "OPUS 19",
+     "quotes": [
+      "'Maybe a smoky/tobacco rose…mostly because I had a perfume at the time that smelled like that, but I think it was reflective of my experience. It was challenging at times, and everything was new to and as kind of “foggy” and the rose represents creativity, and passion.’"
+     ],
+     "cite": "Emily Omesi, Fashion Design Womenswear Student 2019 Show",
+     "notes": [
+      "A heady yet delicate scent which begins rather ashy before retaining a sweet, tender fragrance.",
+      "This scent embodies the creative process and increasing clarity as time urges on."
+     ],
+     "person": "Emily Omesi"
+    },
+    {
+     "head": "OPUS 19 02.12.19",
+     "diary": [
+      "Dear Diary,",
+      "Today I was the White Show, I participated as a first-year womenswear student. The project was quite fun, filled with a lot of experimenting. I was going through some tough emotional moment, so I was crying a lot while sewing haha. But it ended up being quite therapeutic and because my project was super fun - I made a poodle inspired look- it gave me some energy and boosted my mood! Especially because it was really fun and playful which amused people around so was a good way to make friends + it my friend was modelling so we had a nice time together.",
+      "Due to Covid, I think a lot of students consciously or unconsciously reacted to that. The project was either very fun and playful, offering an alternative to bleak reality at the time, or sometimes intended to mirror this reality. Mostly however it was an expression of everyone’s creativity",
+      "We were really lucky to present our show at the Royal Albert Hall this year, it was really beautiful when we were all together watching the show from the TV with some famous celebrities in the audience. Every time one of our looks came by people said ‘hey it’s “students” look! And people applauded. It was pretty cute."
+     ],
+     "by": "Juliette Manju",
+     "show": "OPUS 19",
+     "quotes": [
+      "‘A little of bit of plastic smell, a little bit of sweat’"
+     ],
+     "cite": "Juliette Manju, Fashion Design Womenswear 2019 Show",
+     "notes": [
+      "A clammy residue displaying distilled exhaustion paired with the artificial sterile atmosphere of which was present globally at the time.",
+      "Such scent is indicative of a bygone year which arguably no one would eagerly return, yet it is a visceral aroma which remains present to remind us of humanity’s resilience."
+     ],
+     "person": "Juliette Manju"
+    },
+    {
+     "head": "LIMINAL SPACE 05.02.21",
+     "diary": [
+      "Dear Diary,",
+      "I’m in year 1 fashion design womenswear, creating a look for White show first-year project and modelling for my classmate. Well, it is Covid, so we don’t have a physical show at all instead just a small 30 second video which is published on SHOWstudio.",
+      "It is an uncertain time due to the COVID-19 pandemic; the university is coping and managing with the uncertainties and changes to government rules as much as we were as students. There is a lot of changes in the studio, with the allocation of space, and the sewing machines had large plastic walls installed to create separation in a crowded space. We are not allowed to have our own models, and we had to pick someone in our class to model for us, so I was also a model for one of my classmates. Initially, there were discussions about there being a show, but it was later decided that it would just be a self-filmed video that was to be submitted and collated for publishing on SHOWStudio and the BAFCSM Instagram page. We were upset that we never got to produce a show, but the priority was our health and protection.",
+      "As a result, the show most certainly reflected the period we were in. Video format: a compilation of individually filmed white projects, published through an online platform. The theme of the show was also very similar to my white project, which was on Liminal Spaces, a symptom of a covid-19 pandemic London."
+     ],
+     "by": "Alfia Hamid",
+     "show": "LIMINAL SPACE",
+     "quotes": [
+      "‘Scent: hand sanitiser\nMain note: lotus flower’"
+     ],
+     "cite": "Alfia Hamid, Fashion Design Womenswear 2020 Show",
+     "notes": [
+      "A sterile, enduring scent combining nature and artifice equally.",
+      "Wear to overcome tough times as the flower will bloom allowing for renewal and cathartic detachment from what drags us down."
+     ],
+     "person": "Alfia Hamid"
+    },
+    {
+     "show": "LIMINAL SPACE",
+     "quotes": [
+      "‘The smell of calico reminds me of the studios at CSM. A combination of musk, spice, metal, sweat, tears and sunshine.’"
+     ],
+     "cite": "Hong Ji Yan, Fashion Design Womenswear, 2021 Show",
+     "notes": [
+      "A scent which envelops you like folding metres of fabric, the struggle and the joy.",
+      "Wear during winter as this scent captures the seasons chaos, burnout and ultimate festive unity."
+     ],
+     "person": "Hong Ji Yan"
+    },
+    {
+     "head": "09.12.2021 THE LIGHT SHOW",
+     "diary": [
+      "Dear Diary,",
+      "I participated to the 2021 edition of the White Show, named it the \"Light Show\", as part of the class of menswear. 150 students present their White Project each year, and everyone is so focused on their own work. It’s the first major project in the CSM course, everyone is trying to carve out a space for themselves, hoping to catch the eye of cameras and magazines. It’s difficult to step back and take the time to look at what others are doing. The approaches are highly experimental for some, it’s the very first time they’ve ever sewn anything. The goal is always to go bigger and more dramatic, the classic \"make it bigger\" mentality. Everything is designed for the show itself, it’s not the best project for focusing on deep reflection or social, political, or environmental engagement. Out of the 150 all-white silhouettes presented, people only really remember a handful you must make a lasting impression. My project was titled \"Solid Storm\" and was inspired by a French poem, \"Tempête Solide\", by Victor Segalen. It centred on the concept of a pilgrimage, a vertiginous journey through mountains gripped by a storm. .",
+      "After the show the profound sense of disappointment struck me. The BA Fashion Communication teams were supposed to photograph all our looks in the week following the runway show, but due to a lack of time, the menswear class was the only one that didn’t get a shoot. I realised at that moment that I should never rely on others, that I could only count on myself and that I needed to organize my own shoots with reliable, trustworthy people. That was when I understood that CSM was no ordinary school. Nothing here comes to you; you must go out and find the means to carve out your own space and achieve your goals."
+     ],
+     "by": "Lucas Lidy",
+     "show": "THE LIGHT SHOW",
+     "quotes": [
+      "‘The scent of warm calico under the iron. You spend a lot of time toiling, ironing, toiling again. It is a smell that invades every studio when student as start the making part of a project.’",
+      "‘Moreover, the project took place on the early winter, so I recall the scent of cold air, winter forests, and snow-capped peaks. If I created a fragrance, it would feature notes of green moss, vetiver, cypress, or cedar, with a touch of myrrh to evoke the spiritual dimension of the pilgrimage.’"
+     ],
+     "cite": "Lucas Lidy, Fashion Design Menswear 2021 Show",
+     "notes": [
+      "A crisp distinct scent both sacred and grounding, not worn, but pressed and resilient.",
+      "Use to accompany an initiation ritual to assist a transformative process."
+     ],
+     "person": "Lucas Lidy"
+    },
+    {
+     "head": "09.12.2021 THE LIGHT SHOW",
+     "diary": [
+      "Dear Diary,",
+      "I participated in the light show, we had no physical show as it was covid, so we posted videos of our garments. Everything was really boring as we had to wear masks and the vibe being kinda sad and defeated as we knew we wouldn't have a show. People were however still doing their best as it is normal for CSM. I was cold a lot because we modelled for each other as the models were not allowed to get in and my outfit was a crop top, so yeah not the best haha!",
+      "It was the first time a stylist asked to loan from me and my garment ended up on a billboard in piccadilly circus so that was really cool :) However they never told me so I found out way later haha but it was a good nonetheless. Before London I didn't really know anything about fashion and since we didn't have a show and I didn't have Instagram at the time it was a surprise that someone even saw my garment."
+     ],
+     "by": "Antonio Femia",
+     "show": "THE LIGHT SHOW",
+     "quotes": [
+      "‘The scent of calico: Cotton, Savon de Marseille, Sewing machine oil a bit of iron’"
+     ],
+     "cite": "Antonio Femia, Fashion Design Womenswear, 2022 Show",
+     "notes": [
+      "Fresh natural ingredients tainted with mechanical residue.",
+      "A scent of raw craftmanship."
+     ],
+     "person": "Antonio Femia"
+    },
+    {
+     "show": "THE LIGHT SHOW",
+     "quotes": [
+      "‘Beeswax because my flatmate at the time who was also at CSM in Fashion Design Menswear made his entire White Show look out of cotton dipped in beeswax and so my entire house smelled like beeswax and I liked it and that was something which I really cherish from that time.’"
+     ],
+     "cite": "Alona Nelly Cohen, Fashion Design Print, 2021",
+     "notes": [
+      "Stiffened cotton with a golden, amber undertone.",
+      "This scent resembles the warmth of platonic relationships."
+     ],
+     "person": "Alona Nelly Cohen"
+    },
+    {
+     "head": "09.12.2021 THE LIGHT SHOW & 08.12.22 THE PLAYGROUND",
+     "diary": [
+      "Dear Diary,",
+      "I actually participated in the White Show twice. The first time was when I was an exchange student from Parsons, and the second time was when I officially enrolled at CSM and started again as a first-year BA Fashion student. Since the White Show is traditionally the first show that CSM fashion students participate in, I had the rather unusual experience of doing it twice, at two different stages of my education.",
+      "One of my White Show pieces was selected from over 120 students’ work to be exhibited at the opening of UNIQLO’s Regent Street flagship store in April 2022. I also had the opportunity to meet Tadashi Yanai, the founder of UNIQLO and CEO of Fast Retailing, and John C. Jay, President of Global Creative at Fast Retailing, and personally present my work to them.",
+      "My tutors kept encouraging me to go bigger with the piece, so I was constantly trying to push the scale as far as possible. But at the same time, I had to be quite practical about it because the whole thing still needed to fit through the lift doors in my building, the school entrances and the corridors. While I was trying to make something as big and ambitious as possible, I was also constantly measuring doorways and figuring out how to transport it from one place to another. The show took place on the bridge on the second floor of CSM, so I also had to think about how I was physically going to get this enormous structure up there. It’s quite funny that some of my biggest design constraints were literally the dimensions of doors.",
+      "Since I’ve participated in two White Shows, I think I have one particularly vivid memory from each:",
+      "For my first White Show, it’s actually a memory from when my work was selected to be exhibited at UNIQLO’s Regent Street store. I remember setting up my White Project with my course leader, Sarah Gresty, and the UNIQLO staff. Everyone was in such a good mood, and the staff were telling me that they’d never even met their CEO before, so they were really excited about his visit. I remember the whole experience being incredibly joyful. It’s probably one of my fondest memories from that project. I actually learned how to weld for the first time during the project because I was working with a lot of wire and metal poles.",
+      "For my second White Show, I remember standing on a chair backstage, trying to dress my model in this enormous bird-like back brace I’d made. While I was struggling to get everything into place, a menswear student walked past, looked at my work and said, “This is basic.” I was too busy dressing my model to respond, so I just carried on. Later, I found out that his White Show piece was a very clean, minimal suit, which I actually quite appreciated. I remember finding the whole interaction rather interesting. We clearly had very different aesthetic sensibilities, and while I could appreciate what he was doing, he didn’t seem to feel the same way about mine. I suppose it was a small reminder of just how subjective our ideas of good design can be. Two people can look at the same thing and see something entirely different."
+     ],
+     "by": "Benita Guo",
+     "show": "2021/2022",
+     "quotes": [
+      "'The slightly burnt smell of laser cutting. Quite woody and smoky, almost like burnt wood from the laser cutter.’",
+      "‘And freshly ironed calico. When you heat it up, there’s this strangely sweet smell that almost reminds me of freshley baked cookies or pastries. I don’t know if everyone would describe it that way, but that’s always what it reminds me of.’",
+      "‘And then there’s the slightly rusty, mechanical smell of the sewing machines.’",
+      "‘I think to me CSM had this very particular mixture of smells from different materials being cut, heated, pressed and worked on all at once.’"
+     ],
+     "notes": [
+      "Buttery and biscuity notes mixed a metallic and dusty undertone from the machinery.",
+      "Comes in eau de toilette and eau de parfum to reflect the unique experience of the double participation."
+     ],
+     "person": "Benita Guo"
+    },
+    {
+     "head": "07.12.2023 READY, SET",
+     "diary": [
+      "Dear Diary,",
+      "This was the first year CSM changed the name of the first year project from the white show to the reset show. I was in the photography team but also spread to help with art direction and creative direction. The show itself I remember running quite smooth luckily, I was not on production so they might have another story to tell I was just having a ball taking pictures and chatting. I think at the very start of the project though something people didn't see was the fear, it was the first project we were given at CSM and I remember our brief was in groups of 5 to come up with an entire new concept and experience of the “reset show” in a week. Then having to present this to the entirety of all first-year fashion students and all the fashion tutors over the course of a day group by group concluding in the students voting for the theme of experience / show they best liked. Going from college to a presentation in the LVMH theatre was not something on my bucket list. But in retrospect It was never that deep ahaha.",
+      "I think sadly in my experience the show did not reflect the political or cultural issues of the time, it almost feels like an escape I think theirs aims to combat that and maybe certain looks per designer does attempt to reflect certain issues. However, the show as an entirety maybe not so, but then again, our theme was sports, so who knows, time is the biggest context.",
+      "Waking up at 5 to get to CSM for 7 was not my desired memory. The street was all over the place, there was not one crack in CSM that day that wasn’t a make shift, day that wasn’t a make shift , studio - dressing room - break room , smoking area. The afterparty was the one memory I would preserve!"
+     ],
+     "by": "Jake Evans",
+     "show": "READY, SET",
+     "quotes": [
+      "‘Coffee lots of fucking coffee ‘",
+      "‘Red bull, my cherry ice vape, and chlorine from the fountains’"
+     ],
+     "cite": "Jake Evans, Fashion Image and Promotion, 2023",
+     "notes": [
+      "A sweet, fruity and energetic scent.",
+      "Tinged with the granary square fountains from dawn till dark."
+     ],
+     "person": "Jake Evans"
+    },
+    {
+     "show": "THE HOUSE",
+     "quotes": [
+      "‘Cigs. Blueberry vapes’",
+      "‘Base notes cashmere, leather and jasmine (I always wear a jasmine perfume and drink jasmine tea so that's personal), middle notes rain and beer/ale, top note tobacco because that’s the first thing you smell when you enter the building.’"
+     ],
+     "cite": "Yasmin Hamelberg Gonçalves, Fashion Journalism, 2025",
+     "notes": [
+      "An intimate scent based around jasmine with a lingering scent of tobacco.",
+      "The mix of show work and the celebrations after."
+     ],
+     "person": "Yasmin Hamelberg Gonçalves"
+    },
+    {
+     "show": "RUNWILD",
+     "quotes": [
+      "'Art supplies, paint, ripped muslin, fresh food, yet it always smells somewhat clean’",
+      "‘The main notes would be something warm and floral’"
+     ],
+     "cite": "Samira Kohler, Fashion Design Womenswear, 2024 Show",
+     "notes": [
+      "Fresh petals, a clean chaos.",
+      "The crisp scent of the creative process."
+     ],
+     "person": "Samira Kohler"
+    }
+   ]
   },
   "sketch-archive": {
    "title": "Sketch archive",

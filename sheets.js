@@ -33,10 +33,10 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     return [...m].sort((a, b) => a[0] - b[0]).map(([y, l]) => [y, l.sort((a, b) => a[1].name.localeCompare(b[1].name))]);
   };
 
-  let open = false, hideTimer = 0, io = null;
+  let open = false, hideTimer = 0;
   const mem = new Map();
   function show(html, cls = ''){
-    clearTimeout(hideTimer); io?.disconnect(); io = null;
+    clearTimeout(hideTimer); el.onscroll = null;
     const was = open && !el.hidden;
     col.innerHTML = html; el.classList.toggle('reader', cls === 'reader'); el.scrollTop = 0; col.scrollTop = 0;
     if (was) col.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -173,7 +173,13 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     return h;
   };
   const photo = p => `<figure><img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="" loading="lazy">${p.credit ? `<figcaption class="m">${link(p.credit)}</figcaption>` : ''}</figure>`;
-  const entry = (e, j) => `<section class="en${e.photos ? '' : ' pull'}" id="pg${j + 1}"><div class="eh m"><span>${pad(j + 1)}</span><span>${esc(e.year || '')}</span></div>
+  const br = t => esc(t).replace(/\n/g, '<br>');
+  // a sensory archive entry: the diary if there is one, then its perfume
+  const scent = (e, j) => `<section class="en sa${e.diary ? '' : ' pull'}" id="pg${j + 1}"><div class="eh m"><span>${pad(j + 1)}</span><span>${esc(e.head || e.show)}</span></div>
+    ${e.diary ? `<div class="dy">${e.diary.map(t => `<p>${esc(t)}</p>`).join('')}<p class="by">– ${link(e.by)}</p></div>` : ''}
+    <div class="pf"><p class="m">PERFUME</p>${e.quotes.map(q => `<p class="eq">${br(q)}</p>`).join('')}
+      ${e.cite ? `<p class="by">${link(e.cite)}</p>` : ''}${e.notes.map(t => `<p class="nt">${esc(t)}</p>`).join('')}</div></section>`;
+  const entry = (e, j) => e.notes ? scent(e, j) : `<section class="en${e.photos ? '' : ' pull'}" id="pg${j + 1}"><div class="eh m"><span>${pad(j + 1)}</span><span>${esc(e.year || '')}</span></div>
     ${e.quote ? `<p class="eq">${esc(e.quote)}</p><p class="by">– ${link(e.by)}</p>` : ''}
     ${e.photos ? `<div class="ph${e.photos.length < 2 ? '' : e.photos.every(p => p.w < 700) ? ' pair' : ' two'}">${e.photos.map(photo).join('')}</div>${e.credit ? `<p class="m cr">${link(e.credit)}</p>` : ''}` : ''}</section>`;
 
@@ -182,10 +188,16 @@ export function sheets({ manifest, content, jump, box, send, onOpen, onClose }){
     // every page reserves its size, so opening at a page lands there before the images arrive
     const scans = () => `<div class="pages${pub === 'sketch-archive' ? ' flip' : ''}">${Array.from({ length: R.pages }, (_, j) => `<figure class="pg" id="pg${j + 1}"><span class="m">P. ${pad(j + 1)}</span>
       <img src="pub/${pub}/${pad(j + 1)}.jpg" width="${R.w}" height="${R.h}" alt="${esc(R.title)}, page ${j + 1}" ${Math.abs(j + 1 - n) > 1 ? 'loading="lazy"' : ''}></figure>`).join('')}</div>`;
-    show(`<div class="rbar"><h1>${title(pub)}</h1><span class="m"><b class="pn">${pad(n)}</b> / ${pad(total)}</span></div>${E ? E.map(entry).join('') : scans()}`, 'reader');
+    show(`<div class="rbar"><h1>${title(pub)}</h1><span class="m"><b class="pn">${pad(n)}</b> / ${pad(total)}</span></div>${R.intro ? `<p class="tx ri">${esc(R.intro)}</p>` : ''}${E ? E.map(entry).join('') : scans()}`, 'reader');
     const pn = col.querySelector('.pn');
-    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pn.textContent = pad(+e.target.id.slice(2)); }), { root: el, rootMargin: '-25% 0px -74% 0px' });
-    col.querySelectorAll('[id^=pg]').forEach(g => io.observe(g));
+    // the count is the entry crossing a line a quarter down, or the last one once the end is reached
+    const secs = [...col.querySelectorAll('[id^=pg]')];
+    el.onscroll = () => {
+      let k = 1; const y = innerHeight * .25;
+      for (const g of secs) if (g.getBoundingClientRect().top <= y) k = +g.id.slice(2);
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) k = secs.length;
+      pn.textContent = pad(k);
+    };
     if (n > 1) requestAnimationFrame(() => col.querySelector(`#pg${n}`).scrollIntoView({ block: 'start' }));
   }
 
